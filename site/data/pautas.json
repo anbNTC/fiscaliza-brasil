@@ -1,5 +1,5 @@
 {
-"gerado": "2026-11-30",
+"gerado": "2026-12-02",
 "uf": "PR",
 "itens": [
 {
@@ -139,6 +139,14 @@
 "peso": 35.4
 },
 {
+"tipo": "cota",
+"titulo": "Dilceu Sperafico (PP-PR) está entre os 10% de deputados que mais gastaram a cota parlamentar: R$ 2,1 milhões desde 2023",
+"texto": "Gasto típico (mediana) na Câmara: R$ 1,7 milhões.",
+"link": "#/p/c/73768",
+"fonte": "Câmara · Dados Abertos (cota parlamentar)",
+"peso": 35.1
+},
+{
 "tipo": "emenda",
 "titulo": "Vermelho (PL) mandou R$ 7,1 milhões em emendas para Tapejara, cidade onde 8.438 pessoas votaram para deputado federal",
 "texto": "Valor pago desde 2023, pelo favorecido na cidade. Vale ver no Portal da Transparência para que serviu.",
@@ -268,7 +276,7 @@
 },
 {
 "tipo": "doador",
-"titulo": "Rubens Ometto Silveira Mello doou R$ 100.000 para a campanha de Pedro Lupion (PP), deputado federal eleito pelo PR em 2022",
+"titulo": "Neide Sanches Fernandes doou R$ 100.000 para a campanha de Pedro Lupion (PP), deputado federal eleito pelo PR em 2022",
 "texto": "Campanha arrecadou R$ 2,7 milhões no total. Doação de pessoa física é legal até 10% da renda do doador; o dado mostra quem financia, não irregularidade.",
 "link": "#/p/c/204395",
 "fonte": "TSE · prestação de contas",

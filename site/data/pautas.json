@@ -1,30 +1,14 @@
 {
-"gerado": "2026-12-02",
+"gerado": "2026-12-03",
 "uf": "PR",
 "itens": [
 {
 "tipo": "contra",
-"titulo": "Paulo Litro (UNIÃO-PR) votou contra o próprio partido 11 vezes nesta semana",
+"titulo": "Felipe Francischini (PODE-PR) votou contra o próprio partido 4 vezes nesta semana",
 "texto": "Voto diferente da maioria da bancada do partido nas votações nominais do Plenário.",
-"link": "#/p/c/220685",
+"link": "#/p/c/204398",
 "fonte": "Câmara/Senado · Dados Abertos",
-"peso": 85
-},
-{
-"tipo": "contra",
-"titulo": "Diego Garcia (UNIÃO-PR) votou contra o próprio partido 10 vezes nesta semana",
-"texto": "Voto diferente da maioria da bancada do partido nas votações nominais do Plenário.",
-"link": "#/p/c/178929",
-"fonte": "Câmara/Senado · Dados Abertos",
-"peso": 80
-},
-{
-"tipo": "falta",
-"titulo": "Itamar Paim (PL-PR) não registrou voto em 11 de 12 votações da semana",
-"texto": "Os dados abertos não dizem o motivo (pode ser licença, missão oficial ou ausência). Vale perguntar ao gabinete antes de publicar.",
-"link": "#/p/c/225846",
-"fonte": "Câmara/Senado · Dados Abertos",
-"peso": 58
+"peso": 50
 },
 {
 "tipo": "votacao",
@@ -84,6 +68,14 @@
 },
 {
 "tipo": "votacao",
+"titulo": "REQ 3672/2026 na Câmara, 289 a 128: Mantido o texto. Veja como votou cada deputado do PR",
+"texto": "02/12/2026. O que foi votado: Mantido o texto. Sim: 289; Não: 128; Total: 417. Tema: Requer regime de urgência na apreciação do Projeto de Lei Complementar nº 150, de 2022.",
+"link": "#/votacao/C/1144/PR",
+"fonte": "Câmara/Senado · Dados Abertos",
+"peso": 40.7
+},
+{
+"tipo": "votacao",
 "titulo": "PLP 299/2026 na Câmara, 310 a 132: Mantido o texto. Veja como votou cada deputado do PR",
 "texto": "23/11/2026. O que foi votado: Mantido o texto. Sim: 310; Não: 132; Total: 442. Tema: Altera a Lei Complementar nº?200, de 30 de agosto de 2023, a Lei Complementar nº?176, de 29 de dezembro de 2020, a Lei Complementar nº?235, de 27 de agosto de 2",
 "link": "#/votacao/C/1136/PR",
@@ -121,6 +113,14 @@
 "link": "#/cidade/PR/74535",
 "fonte": "Portal da Transparência (CGU) · TSE",
 "peso": 38.4
+},
+{
+"tipo": "votacao",
+"titulo": "REQ 4404/2026 na Câmara, 295 a 114: Aprovado o Substitutivo ao Projeto de Lei nº 3.402, de 2026, adotado pelo relator da Comissão de Ciência, Tecnologia e Inovação. Veja como votou cada deputado do PR",
+"texto": "02/12/2026. O que foi votado: Aprovado o Substitutivo ao Projeto de Lei nº 3.402, de 2026, adotado pelo relator da Comissão de Ciência, Tecnologia e Inovação. Sim: 295; Não: 114; Abstenção: 1; Total: 410. Tema: Requer regime de urgência para a apreciação do Projeto de Lei nº 3.402, de 2026.",
+"link": "#/votacao/C/1140/PR",
+"fonte": "Câmara/Senado · Dados Abertos",
+"peso": 37.9
 },
 {
 "tipo": "votacao",
@@ -281,6 +281,14 @@
 "link": "#/p/c/204395",
 "fonte": "TSE · prestação de contas",
 "peso": 31.0
+},
+{
+"tipo": "votacao",
+"titulo": "REQ 3672/2026 na Câmara, 396 a 41: Aprovado o Substitutivo ao Projeto de Lei Complementar nº 150, de 2022, adotado pelo relator da Comissão de Meio Ambiente e Desenvolvimento Sustentáve. Veja como votou cada deputado do PR",
+"texto": "02/12/2026. O que foi votado: Aprovado o Substitutivo ao Projeto de Lei Complementar nº 150, de 2022, adotado pelo relator da Comissão de Meio Ambiente e Desenvolvimento Sustentável, ressalvado o destaque. Sim: 396; Não: 41; Total Tema: Requer regime de urgência na apreciação do Projeto de Lei Complementar nº 150, de 2022.",
+"link": "#/votacao/C/1143/PR",
+"fonte": "Câmara/Senado · Dados Abertos",
+"peso": 19.4
 },
 {
 "tipo": "votacao",

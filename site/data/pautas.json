@@ -1,14 +1,14 @@
 {
-"gerado": "2026-12-03",
+"gerado": "2026-12-04",
 "uf": "PR",
 "itens": [
 {
 "tipo": "contra",
-"titulo": "Felipe Francischini (PODE-PR) votou contra o próprio partido 4 vezes nesta semana",
+"titulo": "Felipe Francischini (PODE-PR) votou contra o próprio partido 5 vezes nesta semana",
 "texto": "Voto diferente da maioria da bancada do partido nas votações nominais do Plenário.",
 "link": "#/p/c/204398",
 "fonte": "Câmara/Senado · Dados Abertos",
-"peso": 50
+"peso": 55
 },
 {
 "tipo": "votacao",
@@ -27,12 +27,12 @@
 "peso": 45.4
 },
 {
-"tipo": "cota",
-"titulo": "46% da cota de Sandro Alex (PSD-PR) foi para um só fornecedor",
-"texto": "Kd Comunicacoes Ltda recebeu R$ 90.000 de um total de R$ 196.794 desde 2023.",
-"link": "#/p/c/160621",
-"fonte": "Câmara · Dados Abertos (cota parlamentar)",
-"peso": 43.7
+"tipo": "votacao",
+"titulo": "PL 4675/2025 na Câmara, 311 a 160: Aprovada a Subemenda Substitutiva ao Projeto de Lei nº 4.675, de 2025, adotada pelo relator da Comissão de Desenvolvimento Econômico, ressalvados os d. Veja como votou cada deputado do PR",
+"texto": "03/12/2026. O que foi votado: Aprovada a Subemenda Substitutiva ao Projeto de Lei nº 4.675, de 2025, adotada pelo relator da Comissão de Desenvolvimento Econômico, ressalvados os destaques. Sim: 311; Não: 160; Abstenção: 2; Total: Tema: Altera a Lei nº 12.529, de 30 de novembro de 2011, dispõe sobre os processos de designação de agentes econômicos de relevância sistêmica em mercados digitais e ",
+"link": "#/votacao/C/1146/PR",
+"fonte": "Câmara/Senado · Dados Abertos",
+"peso": 44.0
 },
 {
 "tipo": "votacao",
@@ -44,8 +44,16 @@
 },
 {
 "tipo": "cota",
+"titulo": "44% da cota de Sandro Alex (PSD-PR) foi para um só fornecedor",
+"texto": "Kd Comunicacoes Ltda recebeu R$ 90.000 de um total de R$ 203.319 desde 2023.",
+"link": "#/p/c/160621",
+"fonte": "Câmara · Dados Abertos (cota parlamentar)",
+"peso": 43.3
+},
+{
+"tipo": "cota",
 "titulo": "41% da cota de Ricardo Barros (PP-PR) foi para um só fornecedor",
-"texto": "Orn Midia Comunicação Eireli recebeu R$ 231.500 de um total de R$ 570.683 desde 2023.",
+"texto": "Orn Midia Comunicação Eireli recebeu R$ 231.500 de um total de R$ 571.183 desde 2023.",
 "link": "#/p/c/73788",
 "fonte": "Câmara · Dados Abertos (cota parlamentar)",
 "peso": 42.2
@@ -133,7 +141,7 @@
 {
 "tipo": "cota",
 "titulo": "Diego Garcia (UNIÃO-PR) está entre os 10% de deputados que mais gastaram a cota parlamentar: R$ 2,1 milhões desde 2023",
-"texto": "Gasto típico (mediana) na Câmara: R$ 1,7 milhões.",
+"texto": "Gasto típico (mediana) na Câmara: R$ 1,8 milhões.",
 "link": "#/p/c/178929",
 "fonte": "Câmara · Dados Abertos (cota parlamentar)",
 "peso": 35.4
@@ -141,10 +149,10 @@
 {
 "tipo": "cota",
 "titulo": "Dilceu Sperafico (PP-PR) está entre os 10% de deputados que mais gastaram a cota parlamentar: R$ 2,1 milhões desde 2023",
-"texto": "Gasto típico (mediana) na Câmara: R$ 1,7 milhões.",
+"texto": "Gasto típico (mediana) na Câmara: R$ 1,8 milhões.",
 "link": "#/p/c/73768",
 "fonte": "Câmara · Dados Abertos (cota parlamentar)",
-"peso": 35.1
+"peso": 35.2
 },
 {
 "tipo": "emenda",

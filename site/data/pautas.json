@@ -1,5 +1,5 @@
 {
-"gerado": "2026-12-06",
+"gerado": "2026-12-07",
 "uf": "PR",
 "itens": [
 {
@@ -52,11 +52,11 @@
 },
 {
 "tipo": "cota",
-"titulo": "41% da cota de Ricardo Barros (PP-PR) foi para um só fornecedor",
-"texto": "Orn Midia Comunicação Eireli recebeu R$ 231.500 de um total de R$ 571.183 desde 2023.",
+"titulo": "40% da cota de Ricardo Barros (PP-PR) foi para um só fornecedor",
+"texto": "Orn Midia Comunicação Eireli recebeu R$ 231.500 de um total de R$ 573.283 desde 2023.",
 "link": "#/p/c/73788",
 "fonte": "Câmara · Dados Abertos (cota parlamentar)",
-"peso": 42.2
+"peso": 42.1
 },
 {
 "tipo": "votacao",
@@ -160,7 +160,7 @@
 "texto": "Gasto típico (mediana) na Câmara: R$ 1,8 milhões.",
 "link": "#/p/c/73768",
 "fonte": "Câmara · Dados Abertos (cota parlamentar)",
-"peso": 35.2
+"peso": 35.1
 },
 {
 "tipo": "emenda",

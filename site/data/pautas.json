@@ -1,5 +1,5 @@
 {
-"gerado": "2026-12-07",
+"gerado": "2026-12-08",
 "uf": "PR",
 "itens": [
 {
@@ -45,7 +45,7 @@
 {
 "tipo": "cota",
 "titulo": "44% da cota de Sandro Alex (PSD-PR) foi para um só fornecedor",
-"texto": "Kd Comunicacoes Ltda recebeu R$ 90.000 de um total de R$ 203.319 desde 2023.",
+"texto": "Kd Comunicacoes Ltda recebeu R$ 90.000 de um total de R$ 203.479 desde 2023.",
 "link": "#/p/c/160621",
 "fonte": "Câmara · Dados Abertos (cota parlamentar)",
 "peso": 43.3
@@ -53,7 +53,7 @@
 {
 "tipo": "cota",
 "titulo": "40% da cota de Ricardo Barros (PP-PR) foi para um só fornecedor",
-"texto": "Orn Midia Comunicação Eireli recebeu R$ 231.500 de um total de R$ 573.283 desde 2023.",
+"texto": "Orn Midia Comunicação Eireli recebeu R$ 231.500 de um total de R$ 573.405 desde 2023.",
 "link": "#/p/c/73788",
 "fonte": "Câmara · Dados Abertos (cota parlamentar)",
 "peso": 42.1
@@ -152,7 +152,7 @@
 "texto": "Gasto típico (mediana) na Câmara: R$ 1,8 milhões.",
 "link": "#/p/c/178929",
 "fonte": "Câmara · Dados Abertos (cota parlamentar)",
-"peso": 35.4
+"peso": 35.3
 },
 {
 "tipo": "cota",

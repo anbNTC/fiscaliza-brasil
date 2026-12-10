@@ -1,23 +1,7 @@
 {
-"gerado": "2026-12-08",
+"gerado": "2026-12-10",
 "uf": "PR",
 "itens": [
-{
-"tipo": "contra",
-"titulo": "Felipe Francischini (PODE-PR) votou contra o próprio partido 5 vezes nesta semana",
-"texto": "Voto diferente da maioria da bancada do partido nas votações nominais do Plenário.",
-"link": "#/p/c/204398",
-"fonte": "Câmara/Senado · Dados Abertos",
-"peso": 55
-},
-{
-"tipo": "votacao",
-"titulo": "PLP 299/2026 na Câmara, 172 a 282: Rejeitada a Emenda de Plenário nº 38. Veja como votou cada deputado do PR",
-"texto": "23/11/2026. O que foi votado: Rejeitada a Emenda de Plenário nº 38. Sim: 172; Não: 282; Abstenção: 2; Total: 456. Tema: Altera a Lei Complementar nº?200, de 30 de agosto de 2023, a Lei Complementar nº?176, de 29 de dezembro de 2020, a Lei Complementar nº?235, de 27 de agosto de 2",
-"link": "#/votacao/C/1134/PR",
-"fonte": "Câmara/Senado · Dados Abertos",
-"peso": 47.9
-},
 {
 "tipo": "cota",
 "titulo": "51% da cota de Giacobo (PSD-PR) foi para um só fornecedor",
@@ -33,14 +17,6 @@
 "link": "#/votacao/C/1146/PR",
 "fonte": "Câmara/Senado · Dados Abertos",
 "peso": 44.0
-},
-{
-"tipo": "votacao",
-"titulo": "PL 1969/2022 na Câmara, 292 a 147: Aprovado o Substitutivo ao Projeto de Lei nº 1.969, de 2022, da Comissão de Direitos Humanos, Minorias e Igualdade Racial. Veja como votou cada deputado do PR",
-"texto": "24/11/2026. O que foi votado: Aprovado o Substitutivo ao Projeto de Lei nº 1.969, de 2022, da Comissão de Direitos Humanos, Minorias e Igualdade Racial. Sim: 292; Não: 147; Abstenção: 2; Total: 441. Tema: Reconhece a responsabilidade do Estado pelo desaparecimento forçado das 11 vítimas de Acari e estabelece Medidas de Reparação e Não-Repetição para vítimas e fam",
-"link": "#/votacao/C/1138/PR",
-"fonte": "Câmara/Senado · Dados Abertos",
-"peso": 43.5
 },
 {
 "tipo": "cota",
@@ -60,22 +36,6 @@
 },
 {
 "tipo": "votacao",
-"titulo": "PLP 299/2026 na Câmara, 146 a 315: Rejeitada a Emenda de Plenário nº 23. Veja como votou cada deputado do PR",
-"texto": "23/11/2026. O que foi votado: Rejeitada a Emenda de Plenário nº 23. Sim: 146; Não: 315; Abstenção: 1; Total: 462. Tema: Altera a Lei Complementar nº?200, de 30 de agosto de 2023, a Lei Complementar nº?176, de 29 de dezembro de 2020, a Lei Complementar nº?235, de 27 de agosto de 2",
-"link": "#/votacao/C/1133/PR",
-"fonte": "Câmara/Senado · Dados Abertos",
-"peso": 41.7
-},
-{
-"tipo": "cota",
-"titulo": "36% da cota de Vermelho (PL-PR) foi para um só fornecedor",
-"texto": "3Front Comunicacao Ltda recebeu R$ 715.259 de um total de R$ 2,0 milhões desde 2023.",
-"link": "#/p/c/204396",
-"fonte": "Câmara · Dados Abertos (cota parlamentar)",
-"peso": 40.8
-},
-{
-"tipo": "votacao",
 "titulo": "REQ 3672/2026 na Câmara, 289 a 128: Mantido o texto. Veja como votou cada deputado do PR",
 "texto": "02/12/2026. O que foi votado: Mantido o texto. Sim: 289; Não: 128; Total: 417. Tema: Requer regime de urgência na apreciação do Projeto de Lei Complementar nº 150, de 2022.",
 "link": "#/votacao/C/1144/PR",
@@ -83,36 +43,12 @@
 "peso": 40.7
 },
 {
-"tipo": "votacao",
-"titulo": "PLP 299/2026 na Câmara, 310 a 132: Mantido o texto. Veja como votou cada deputado do PR",
-"texto": "23/11/2026. O que foi votado: Mantido o texto. Sim: 310; Não: 132; Total: 442. Tema: Altera a Lei Complementar nº?200, de 30 de agosto de 2023, a Lei Complementar nº?176, de 29 de dezembro de 2020, a Lei Complementar nº?235, de 27 de agosto de 2",
-"link": "#/votacao/C/1136/PR",
-"fonte": "Câmara/Senado · Dados Abertos",
-"peso": 39.9
-},
-{
-"tipo": "votacao",
-"titulo": "PLP 299/2026 na Câmara, 333 a 138: Mantido o texto. Veja como votou cada deputado do PR",
-"texto": "23/11/2026. O que foi votado: Mantido o texto. Sim: 333; Não: 138; Abstenção: 1; Total: 472. Tema: Altera a Lei Complementar nº?200, de 30 de agosto de 2023, a Lei Complementar nº?176, de 29 de dezembro de 2020, a Lei Complementar nº?235, de 27 de agosto de 2",
-"link": "#/votacao/C/1135/PR",
-"fonte": "Câmara/Senado · Dados Abertos",
-"peso": 39.3
-},
-{
-"tipo": "votacao",
-"titulo": "PLP 299/2026 na Câmara, 129 a 319: Rejeitadas as Emendas de Plenário. Veja como votou cada deputado do PR",
-"texto": "23/11/2026. O que foi votado: Rejeitadas as Emendas de Plenário. Sim: 129; Não: 319; Abstenção: 4; Total: 452. Tema: Altera a Lei Complementar nº?200, de 30 de agosto de 2023, a Lei Complementar nº?176, de 29 de dezembro de 2020, a Lei Complementar nº?235, de 27 de agosto de 2",
-"link": "#/votacao/C/1131/PR",
-"fonte": "Câmara/Senado · Dados Abertos",
-"peso": 38.8
-},
-{
-"tipo": "votacao",
-"titulo": "PLP 299/2026 na Câmara, 319 a 127: Mantido o texto. Veja como votou cada deputado do PR",
-"texto": "23/11/2026. O que foi votado: Mantido o texto. Sim: 319; Não: 127; Abstenção: 1; Total: 447. Tema: Altera a Lei Complementar nº?200, de 30 de agosto de 2023, a Lei Complementar nº?176, de 29 de dezembro de 2020, a Lei Complementar nº?235, de 27 de agosto de 2",
-"link": "#/votacao/C/1137/PR",
-"fonte": "Câmara/Senado · Dados Abertos",
-"peso": 38.5
+"tipo": "cota",
+"titulo": "35% da cota de Vermelho (PL-PR) foi para um só fornecedor",
+"texto": "3Front Comunicacao Ltda recebeu R$ 715.259 de um total de R$ 2,0 milhões desde 2023.",
+"link": "#/p/c/204396",
+"fonte": "Câmara · Dados Abertos (cota parlamentar)",
+"peso": 40.6
 },
 {
 "tipo": "emenda",
@@ -129,14 +65,6 @@
 "link": "#/votacao/C/1140/PR",
 "fonte": "Câmara/Senado · Dados Abertos",
 "peso": 37.9
-},
-{
-"tipo": "votacao",
-"titulo": "PLP 299/2026 na Câmara, 353 a 128: Aprovado o Projeto de Lei Complementar nº 299, de 2026, ressalvados os destaques. Veja como votou cada deputado do PR",
-"texto": "23/11/2026. O que foi votado: Aprovado o Projeto de Lei Complementar nº 299, de 2026, ressalvados os destaques. Sim: 353; Não: 128; Abstenção: 5; Total: 486. Tema: Altera a Lei Complementar nº?200, de 30 de agosto de 2023, a Lei Complementar nº?176, de 29 de dezembro de 2020, a Lei Complementar nº?235, de 27 de agosto de 2",
-"link": "#/votacao/C/1130/PR",
-"fonte": "Câmara/Senado · Dados Abertos",
-"peso": 36.6
 },
 {
 "tipo": "votacao",
@@ -193,14 +121,6 @@
 "link": "#/cidade/PR/79170",
 "fonte": "Portal da Transparência (CGU) · TSE",
 "peso": 34.5
-},
-{
-"tipo": "votacao",
-"titulo": "PL 4887/2023 na Câmara, 320 a 102: Aprovado o Substitutivo ao Projeto de Lei nº 4.887, de 2023, adotado pela relatora da Comissão de Previdência, Assistência Social, Infância, Adolescên. Veja como votou cada deputado do PR",
-"texto": "25/11/2026. O que foi votado: Aprovado o Substitutivo ao Projeto de Lei nº 4.887, de 2023, adotado pela relatora da Comissão de Previdência, Assistência Social, Infância, Adolescência e Família. Sim: 320; Não: 102; Total: 422. Tema: Cria o Protocolo de Acolhimento  e Atendimento às vítimas de discriminação racial e condutas análogas nos estabelecimentos de ensino do país, altera as Leis nº ",
-"link": "#/votacao/C/1139/PR",
-"fonte": "Câmara/Senado · Dados Abertos",
-"peso": 34.2
 },
 {
 "tipo": "emenda",
@@ -307,20 +227,20 @@
 "peso": 31.0
 },
 {
+"tipo": "falta",
+"titulo": "Aliel Machado (PV-PR) não registrou voto em 1 de 1 votações da semana",
+"texto": "Os dados abertos não dizem o motivo (pode ser licença, missão oficial ou ausência). Vale perguntar ao gabinete antes de publicar.",
+"link": "#/p/c/178927",
+"fonte": "Câmara/Senado · Dados Abertos",
+"peso": 28
+},
+{
 "tipo": "votacao",
 "titulo": "REQ 3672/2026 na Câmara, 396 a 41: Aprovado o Substitutivo ao Projeto de Lei Complementar nº 150, de 2022, adotado pelo relator da Comissão de Meio Ambiente e Desenvolvimento Sustentáve. Veja como votou cada deputado do PR",
 "texto": "02/12/2026. O que foi votado: Aprovado o Substitutivo ao Projeto de Lei Complementar nº 150, de 2022, adotado pelo relator da Comissão de Meio Ambiente e Desenvolvimento Sustentável, ressalvado o destaque. Sim: 396; Não: 41; Total Tema: Requer regime de urgência na apreciação do Projeto de Lei Complementar nº 150, de 2022.",
 "link": "#/votacao/C/1143/PR",
 "fonte": "Câmara/Senado · Dados Abertos",
 "peso": 19.4
-},
-{
-"tipo": "votacao",
-"titulo": "PLP 299/2026 na Câmara, 413 a 29: Mantido o texto. Veja como votou cada deputado do PR",
-"texto": "23/11/2026. O que foi votado: Mantido o texto. Sim: 413; Não: 29; Total: 442. Tema: Altera a Lei Complementar nº?200, de 30 de agosto de 2023, a Lei Complementar nº?176, de 29 de dezembro de 2020, a Lei Complementar nº?235, de 27 de agosto de 2",
-"link": "#/votacao/C/1132/PR",
-"fonte": "Câmara/Senado · Dados Abertos",
-"peso": 16.6
 }
 ]
 }

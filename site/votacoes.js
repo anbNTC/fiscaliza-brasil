@@ -161,3 +161,89 @@ async function cardVotacao(el, o) {
   $("#vdl").onclick = () => { if (!blob) return; const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = nome; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); };
   if (blob && navigator.canShare && navigator.canShare({ files: [new File([blob], nome, { type: "image/png" })] })) { $("#vsh").hidden = false; $("#vsh").onclick = () => navigator.share({ files: [new File([blob], nome, { type: "image/png" })] }).catch(() => {}); }
 }
+
+/* VOTAÇÕES POR TEMA (#/temas, #/temas/seguranca/PR): as votações nominais do Plenário de cada assunto, com o voto do estado escolhido.
+   O tema sai de palavras da ementa e do título; a lista de palavras de cada tema está em TEMAS e na página "Como calculamos". */
+const TEMAS = {
+  seguranca: ["Segurança pública", /segurança pública|polícia|policia|penal\b|código penal|crime|criminal|arma[s ]|armas de fogo|presídi|prisional|facç|milícia|tráfico/i],
+  impostos: ["Impostos e contas públicas", /tribut|imposto|reforma tributária|arcabouço|orçament|lei de diretrizes|fiscal\b|renda\b|taxa|contribuição social|dívida pública|precatório/i],
+  saude: ["Saúde", /saúde|\bsus\b|hospital|medicament|médic|enfermag|vacina|planos? de saúde/i],
+  educacao: ["Educação", /educa|escola|ensino|professor|universidad|fundeb|creche|estudante/i],
+  ambiente: ["Meio ambiente e clima", /ambient|florest|clima|desmat|licenciamento|agrotóx|pesticid|amazônia|saneamento|resíduos/i],
+  agro: ["Agro e terra", /agropecu|agricult|rural|marco temporal|terras? indígena|reforma agrária|crédito rural/i],
+  trabalho: ["Trabalho e aposentadoria", /trabalh|previd|aposentad|salário mínimo|\bclt\b|emprego|sindical|fgts/i],
+  costumes: ["Família e costumes", /aborto|nascituro|famíli|drogas|maconha|gênero|casamento|religi|jogos de azar|apostas|bets?\b|cassino/i],
+  politica: ["Política e eleições", /eleitor|eleiç|partid|anistia|foro\b|mandato|emendas? parlamentar|fundo eleitoral|inelegibil|cassação/i],
+  internet: ["Internet e tecnologia", /internet|redes sociais|plataformas? digita|inteligência artificial|fake news|desinforma|dados pessoais|big tech|criptoativ/i],
+  economia: ["Economia e consumo", /banco central|juros|crédito|consumidor|empresa|microempre|simples nacional|combustív|energia|tarifa|pix\b/i],
+};
+const temaDe = (txt) => Object.keys(TEMAS).filter((k) => TEMAS[k][1].test(txt || ""));
+async function votacoesTema(tema, uf) {
+  setNav("congresso"); await loadBR();
+  const meu = store.get("cidade"); uf = String(uf || (meu && meu.uf) || "").toUpperCase(); if (!BR.ufs[uf]) uf = "";
+  if (!TEMAS[tema]) tema = "";
+  document.title = (tema ? TEMAS[tema][0] + " · " : "") + "Votações por tema · Fiscaliza Brasil";
+  const chipsT = Object.entries(TEMAS).map(([k, [n]]) => `<a class="chip${k === tema ? " on" : ""}" style="${k === tema ? "background:var(--ink);color:var(--bg,#fff)" : ""}" href="#/temas/${k}${uf ? "/" + uf : ""}">${n}</a>`).join("");
+  const chipsU = Object.keys(BR.ufs).sort().map((u) => `<a class="chip${u === uf ? " on" : ""}" style="${u === uf ? "background:var(--ink);color:var(--bg,#fff)" : ""}" href="#/temas/${tema || "seguranca"}/${u}">${u}</a>`).join("");
+  M.innerHTML = `<section class="card glass"><span class="kick">Congresso</span><h1>Votações por tema</h1><span class="fx"></span>
+     <p class="muted" style="margin:0 0 10px">Escolha um assunto e veja o que a Câmara e o Senado votaram sobre ele e como votaram os parlamentares do seu estado.</p>
+     <div class="chips">${chipsT}</div><p class="muted small" style="margin:10px 0 4px">Estado:</p><div class="chips">${chipsU}</div></section><div id="vtl"></div>`;
+  if (!tema) { $("#vtl").innerHTML = `<section class="card glass"><p class="muted" style="margin:0">Escolha um tema acima.</p></section>`; return; }
+  await loadPart(); const VC = await loadVC(), VS = await loadVS();
+  const pega = (VL, C) => VL.map((x, i) => [i, x]).filter(([, x]) => !/requerimento/i.test((C ? x[7] : x[4]) || "") && TEMAS[tema][1].test((C ? (x[5] || "") + " " + (x[6] || "") : (x[2] || "") + " " + (x[3] || ""))))
+    .sort((a, b) => b[1][1].localeCompare(a[1][1])).slice(0, 25).map((a) => a[0]);
+  const cam = pega(VC, true), sen = pega(VS, false);
+  let VCuf = null, VSuf = null, depU = [], senU = [];
+  if (uf) { VCuf = await loadC(uf); VSuf = await loadS(uf); depU = BR.dep.filter((d) => d[3] === uf).map((d) => String(d[0])); senU = BR.sen.filter((s) => s[4] === uf).map((s) => String(s[0])); }
+  const doEstado = (C, i) => {
+    if (!uf) return "";
+    const V = C ? VCuf : VSuf, ids = C ? depU : senU; let s = 0, n = 0, o = 0;
+    ids.forEach((id) => { const v = ((V[id] || {}).v || "")[i]; if (v === "S") s++; else if (v === "N") n++; else if (v && v !== "-" && v !== "?") o++; });
+    if (!C && VS[i][6] === "S") return `<div class="small"><b>${uf}:</b> votação secreta</div>`;
+    return `<div class="small"><b>${C ? "Deputados" : "Senadores"} ${deUF(BR.ufs[uf].nome)}:</b> ${s} Sim · ${n} Não${o ? " · " + o + " outro registro" : ""} · <a href="#/votacao/${C ? "C" : "S"}/${i}/${uf}">ver nome a nome →</a></div>`;
+  };
+  const bloco = (C, i) => linhaVot(C ? "C" : "S", i, C ? VC : VS).replace(/<\/div>$/, doEstado(C, i) + "</div>");
+  $("#vtl").innerHTML = `<section class="card glass"><h2>Câmara dos Deputados <span class="muted small">(${cam.length})</span></h2><div style="display:grid;gap:10px">${cam.map((i) => bloco(true, i)).join("") || '<p class="muted">Nenhuma votação nominal desse tema no período dos dados.</p>'}</div></section>
+    <section class="card glass"><h2>Senado Federal <span class="muted small">(${sen.length})</span></h2><div style="display:grid;gap:10px">${sen.map((i) => bloco(false, i)).join("") || '<p class="muted">Nenhuma votação nominal desse tema no período dos dados.</p>'}</div></section>
+    <p class="src">Votações nominais do Plenário desde 2023, sem requerimentos; as 25 mais recentes de cada Casa. O tema é identificado por palavras do título e da ementa oficiais (veja "Como calculamos"), então uma votação pode aparecer em mais de um tema. Fontes: ${FONTE_CAM}; ${FONTE_SEN}.</p>`;
+}
+
+/* COMPARAR NO ESTADO (#/comparar-uf/PR): deputados federais e senadores do estado numa tabela que o visitante ordena pela coluna que quiser.
+   Sem nota nem classificação: só os números oficiais, lado a lado. */
+async function comparaEstado(uf) {
+  setNav("congresso"); await loadBR();
+  const meu = store.get("cidade"); uf = String(uf || (meu && meu.uf) || "PR").toUpperCase(); if (!BR.ufs[uf]) uf = "PR";
+  document.title = "Parlamentares " + deUF(BR.ufs[uf].nome) + " lado a lado · Fiscaliza Brasil";
+  M.innerHTML = `<section class="card glass"><span class="kick">Comparar</span><h1>Carregando…</h1></section>`;
+  const VC = await loadVC(), C = await loadC(uf), S = await loadS(uf); let G = null; try { G = await getJSON("data/gab/" + uf + ".json"); } catch (e) {}
+  const ano = String(new Date().getFullYear() - 1);
+  const soma = (o) => Object.values(o || {}).reduce((a, b) => a + b, 0);
+  const projC = (au) => ["PL", "PLP", "PEC", "PDL"].reduce((a, k) => a + ((au && au.c && au.c[k]) || 0), 0);
+  const projS = (au) => ["PL", "PLP", "PEC", "PDL"].reduce((a, k) => a + ((au && au.c && au.c[k]) || 0), 0);
+  const pctN = (a, b) => (b ? Math.round((100 * a) / b) : null);
+  const linhas = [];
+  BR.dep.filter((d) => d[3] === uf).forEach((d) => { const X = C[String(d[0])] || {}; let ga = 0, gn = 0;
+    if (X.v) VC.forEach((x, i) => { const g = x[8], v = X.v[i]; if ((g === "Sim" || g === "Não") && (v === "S" || v === "N")) { gn++; if ((g === "Sim") === (v === "S")) ga++; } });
+    const fa = X.fp ? (X.fp.match(/g/g) || []).length : 0, fc = X.fp ? (X.fp.match(/r/g) || []).length : 0;
+    linhas.push({ h: "#/p/c/" + d[0], nome: d[1], cargo: "Dep. federal", part: d[2], pres: X.pres ? pctN(X.pres[0], X.pres[1]) : null, part_: pctN(fa, fa + fc), gov: pctN(ga, gn),
+      cota: X.cota && X.cota.a ? Math.round(soma(X.cota.a[ano])) : null, proj: X.au ? projC(X.au) : null, gab: G && G.dep && G.dep[String(d[0])] ? G.dep[String(d[0])].length : null }); });
+  BR.sen.filter((s) => s[4] === uf && s[6] === "Titular").forEach((s) => { const X = S[String(s[0])] || {}; const fa = X.fp ? (X.fp.match(/g/g) || []).length : 0, fc = X.fp ? (X.fp.match(/r/g) || []).length : 0;
+    linhas.push({ h: "#/p/s/" + s[0], nome: s[1], cargo: "Senador(a)", part: s[3], pres: X.pres ? pctN(X.pres[0], X.pres[1]) : null, part_: pctN(fa, fa + fc), gov: null,
+      cota: X.cota && X.cota.a ? Math.round(soma(X.cota.a[ano])) : null, proj: X.au ? projS(X.au) : null, gab: null }); });
+  const COL = [["nome", "Nome"], ["pres", "Presença nas votações"], ["part_", "Votou com o partido"], ["gov", "Votou com o governo"], ["cota", "Cota parlamentar em " + ano], ["proj", "Projetos apresentados"], ["gab", "Pessoas no gabinete"]];
+  let ord = "nome", desc = false;
+  const fmt = (k, v) => v == null ? '<span class="muted">—</span>' : k === "cota" ? "R$ " + mil(v) : /pres|part_|gov/.test(k) ? v + "%" : mil(v);
+  const desenha = () => {
+    const L = [...linhas].sort((a, b) => { const x = a[ord], y = b[ord]; if (x == null && y == null) return 0; if (x == null) return 1; if (y == null) return -1; const r = typeof x === "string" ? x.localeCompare(y) : x - y; return desc ? -r : r; });
+    $("#cmpt").innerHTML = `<div style="overflow-x:auto"><table class="tcmp"><thead><tr>${COL.map(([k, n]) => `<th><button type="button" data-k="${k}">${n}${k === ord ? (desc ? " ↓" : " ↑") : ""}</button></th>`).join("")}</tr></thead>
+      <tbody>${L.map((r) => `<tr><td><a href="${r.h}"><b>${esc(r.nome)}</b></a><br><small class="muted">${r.cargo} · ${esc(r.part)}</small></td>${COL.slice(1).map(([k]) => `<td>${fmt(k, r[k])}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+    $("#cmpt").querySelectorAll("th button").forEach((b) => (b.onclick = () => { const k = b.dataset.k; if (ord === k) desc = !desc; else { ord = k; desc = k !== "nome"; } desenha(); }));
+  };
+  M.innerHTML = `<section class="card glass"><span class="kick">Comparar</span><h1>Deputados federais e senadores ${esc(deUF(BR.ufs[uf].nome))} lado a lado</h1><span class="fx"></span>
+     <p class="muted" style="margin:0 0 8px">Toque no nome de uma coluna para ordenar por ela. Não damos nota a ninguém: são os números oficiais, lado a lado, e cada um tem a explicação em "Como calculamos".</p>
+     <div class="chips">${Object.keys(BR.ufs).sort().map((u) => `<a class="chip${u === uf ? " on" : ""}" style="${u === uf ? "background:var(--ink);color:var(--bg,#fff)" : ""}" href="#/comparar-uf/${u}">${u}</a>`).join("")}</div></section>
+   <section class="card glass"><div id="cmpt"></div>
+     <p class="src">Presença: votações nominais do Plenário com voto registrado desde o início do mandato atual. Votou com o partido: só votações em que o partido orientou. Votou com o governo: Câmara, votações em que o governo orientou Sim ou Não (o Senado não publica orientação). Cota: gastos reembolsados no ano. Projetos: PL, PLP, PEC e PDL apresentados como autor no mandato atual. Gabinete: pessoas lotadas hoje no gabinete (Câmara). Fontes: ${FONTE_CAM}; ${FONTE_SEN}.</p></section>`;
+  desenha();
+}
+(function cssCmp() { const s = document.createElement("style"); s.textContent = `.tcmp{width:100%;border-collapse:collapse;font-size:.86rem}.tcmp th,.tcmp td{padding:8px 6px;border-top:1px solid rgba(11,11,12,.08);text-align:right;white-space:nowrap}.tcmp th:first-child,.tcmp td:first-child{text-align:left;white-space:normal;min-width:150px}.tcmp th button{all:unset;cursor:pointer;font-family:var(--f-display);font-weight:700;font-size:.68rem;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}.tcmp td a{color:inherit;text-decoration:none}`; document.head.append(s); })();

@@ -249,6 +249,8 @@ jobs:
                  "log": {"federal": tail("/tmp/federal.log"), "orientacoes": tail("/tmp/orient.log"), "emendas": tail("/tmp/emendas.log"), "calculos": tail("/tmp/calc.log"), "assembleias": tail("/tmp/assembleias.log")}}
           json.dump(rel, open("site/data/_coleta.json", "w"), ensure_ascii=False, indent=1)
           PY
+          python tools/status.py || true
+          python tools/radar.py || true
 
       - name: Grava os dados novos
         if: always()

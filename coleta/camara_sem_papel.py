@@ -40,7 +40,7 @@ TIPO_RE = [(r"^projeto de lei complementar", "PLC"), (r"^projeto de lei", "PL"),
 FORA_TIPO = re.compile(r"substitutiv|^emenda(?! (a|à) lei org)|subemenda|veto|parecer|mensagem|executivo|do prefeito|of[ií]cio|ata\b", re.I)
 PROJ = {"PL", "PLC", "PDL", "PRE", "PEL"}
 SIGLA = {"PL": "PL", "PLC": "PLC", "PDL": "PDL", "PRE": "PR", "PEL": "PELOM"}
-FORA = re.compile(r"mesa|executivo|comiss|prefeit|tribunal|minist[ée]rio|defensoria|popular|lideran|bancada|frente", re.I)
+FORA = re.compile(r"mesa|1/3|câmara municipal|camara municipal|executivo|comiss|prefeit|tribunal|minist[ée]rio|defensoria|popular|lideran|bancada|frente", re.I)
 
 def pg(base, q):
     for i in range(3):

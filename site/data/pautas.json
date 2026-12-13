@@ -1,7 +1,47 @@
 {
-"gerado": "2026-12-12",
+"gerado": "2026-12-13",
 "uf": "PR",
 "itens": [
+{
+"tipo": "contra",
+"titulo": "Felipe Francischini (PODE-PR) votou contra o próprio partido 9 vezes nesta semana",
+"texto": "Voto diferente da maioria da bancada do partido nas votações nominais do Plenário.",
+"link": "#/p/c/204398",
+"fonte": "Câmara/Senado · Dados Abertos",
+"peso": 75
+},
+{
+"tipo": "votacao",
+"titulo": "PEC 287/2016 na Câmara, 212 a 174: Suprimido o texto. Veja como votou cada deputado do PR",
+"texto": "11/12/2026. O que foi votado: Suprimido o texto. Sim: 212; Não: 174; Abstenção: 1; Total: 387. Tema: Altera os arts. 37, 40, 109, 149, 167, 195, 201 e 203 da Constituição, para dispor sobre a seguridade social, estabelece regras de transição e dá outras providê",
+"link": "#/votacao/C/1155/PR",
+"fonte": "Câmara/Senado · Dados Abertos",
+"peso": 70.1
+},
+{
+"tipo": "votacao",
+"titulo": "PEC 287/2016 na Câmara, 342 a 145: Mantido o texto. Veja como votou cada deputado do PR",
+"texto": "11/12/2026. O que foi votado: Mantido o texto. Sim: 342; Não: 145; Abstenção: 3; Total: 490. Tema: Altera os arts. 37, 40, 109, 149, 167, 195, 201 e 203 da Constituição, para dispor sobre a seguridade social, estabelece regras de transição e dá outras providê",
+"link": "#/votacao/C/1162/PR",
+"fonte": "Câmara/Senado · Dados Abertos",
+"peso": 64.8
+},
+{
+"tipo": "votacao",
+"titulo": "PEC 287/2016 na Câmara, 358 a 122: Mantido o texto. Veja como votou cada deputado do PR",
+"texto": "11/12/2026. O que foi votado: Mantido o texto. Sim: 358; Não: 122; Total: 480. Tema: Altera os arts. 37, 40, 109, 149, 167, 195, 201 e 203 da Constituição, para dispor sobre a seguridade social, estabelece regras de transição e dá outras providê",
+"link": "#/votacao/C/1154/PR",
+"fonte": "Câmara/Senado · Dados Abertos",
+"peso": 60.4
+},
+{
+"tipo": "votacao",
+"titulo": "PEC 287/2016 na Câmara, 362 a 121: Aprovada, em segundo turno, a Proposta de Emenda à Constituição nº 26, de 2026. Veja como votou cada deputado do PR",
+"texto": "11/12/2026. O que foi votado: Aprovada, em segundo turno, a Proposta de Emenda à Constituição nº 26, de 2026. Sim: 362; Não: 121; Abstenção: 2; Total: 485. Tema: Altera os arts. 37, 40, 109, 149, 167, 195, 201 e 203 da Constituição, para dispor sobre a seguridade social, estabelece regras de transição e dá outras providê",
+"link": "#/votacao/C/1159/PR",
+"fonte": "Câmara/Senado · Dados Abertos",
+"peso": 60.1
+},
 {
 "tipo": "votacao",
 "titulo": "PEC 287/2016 na Câmara, 356 a 116: Aprovada, em primeiro turno, a Proposta de Emenda à Constituição nº 26, de 2026, ressalvados os destaques. Veja como votou cada deputado do PR",
@@ -12,11 +52,27 @@
 },
 {
 "tipo": "votacao",
+"titulo": "PEC 287/2016 na Câmara, 367 a 120: Mantido o texto. Veja como votou cada deputado do PR",
+"texto": "11/12/2026. O que foi votado: Mantido o texto. Sim: 367; Não: 120; Total: 487. Tema: Altera os arts. 37, 40, 109, 149, 167, 195, 201 e 203 da Constituição, para dispor sobre a seguridade social, estabelece regras de transição e dá outras providê",
+"link": "#/votacao/C/1156/PR",
+"fonte": "Câmara/Senado · Dados Abertos",
+"peso": 59.6
+},
+{
+"tipo": "votacao",
 "titulo": "PEC 287/2016 na Câmara, 339 a 102: Aprovada a Preferência. Veja como votou cada deputado do PR",
 "texto": "10/12/2026. O que foi votado: Aprovada a Preferência. Sim: 339; Não: 102; Total: 441. Tema: Altera os arts. 37, 40, 109, 149, 167, 195, 201 e 203 da Constituição, para dispor sobre a seguridade social, estabelece regras de transição e dá outras providê",
 "link": "#/votacao/C/1151/PR",
 "fonte": "Câmara/Senado · Dados Abertos",
 "peso": 58.1
+},
+{
+"tipo": "votacao",
+"titulo": "PEC 287/2016 na Câmara, 360 a 104: Mantido o texto. Veja como votou cada deputado do PR",
+"texto": "11/12/2026. O que foi votado: Mantido o texto. Sim: 360; Não: 104; Total: 464. Tema: Altera os arts. 37, 40, 109, 149, 167, 195, 201 e 203 da Constituição, para dispor sobre a seguridade social, estabelece regras de transição e dá outras providê",
+"link": "#/votacao/C/1161/PR",
+"fonte": "Câmara/Senado · Dados Abertos",
+"peso": 57.4
 },
 {
 "tipo": "cota",
@@ -33,6 +89,14 @@
 "link": "#/votacao/C/1146/PR",
 "fonte": "Câmara/Senado · Dados Abertos",
 "peso": 44.0
+},
+{
+"tipo": "votacao",
+"titulo": "PEC 287/2016 na Câmara, 421 a 38: Mantido o texto. Veja como votou cada deputado do PR",
+"texto": "11/12/2026. O que foi votado: Mantido o texto. Sim: 421; Não: 38; Total: 459. Tema: Altera os arts. 37, 40, 109, 149, 167, 195, 201 e 203 da Constituição, para dispor sobre a seguridade social, estabelece regras de transição e dá outras providê",
+"link": "#/votacao/C/1157/PR",
+"fonte": "Câmara/Senado · Dados Abertos",
+"peso": 43.3
 },
 {
 "tipo": "cota",
@@ -76,11 +140,27 @@
 },
 {
 "tipo": "votacao",
+"titulo": "PEC 287/2016 na Câmara, 14 a 418: Suprimido o texto. Veja como votou cada deputado do PR",
+"texto": "11/12/2026. O que foi votado: Suprimido o texto. Sim: 14; Não: 418; Abstenção: 1; Total: 433. Tema: Altera os arts. 37, 40, 109, 149, 167, 195, 201 e 203 da Constituição, para dispor sobre a seguridade social, estabelece regras de transição e dá outras providê",
+"link": "#/votacao/C/1160/PR",
+"fonte": "Câmara/Senado · Dados Abertos",
+"peso": 38.2
+},
+{
+"tipo": "votacao",
 "titulo": "REQ 4404/2026 na Câmara, 295 a 114: Aprovado o Substitutivo ao Projeto de Lei nº 3.402, de 2026, adotado pelo relator da Comissão de Ciência, Tecnologia e Inovação. Veja como votou cada deputado do PR",
 "texto": "02/12/2026. O que foi votado: Aprovado o Substitutivo ao Projeto de Lei nº 3.402, de 2026, adotado pelo relator da Comissão de Ciência, Tecnologia e Inovação. Sim: 295; Não: 114; Abstenção: 1; Total: 410. Tema: Requer regime de urgência para a apreciação do Projeto de Lei nº 3.402, de 2026.",
 "link": "#/votacao/C/1140/PR",
 "fonte": "Câmara/Senado · Dados Abertos",
 "peso": 37.9
+},
+{
+"tipo": "votacao",
+"titulo": "PEC 287/2016 na Câmara, 10 a 446: Suprimido o texto. Veja como votou cada deputado do PR",
+"texto": "11/12/2026. O que foi votado: Suprimido o texto. Sim: 10; Não: 446; Total: 456. Tema: Altera os arts. 37, 40, 109, 149, 167, 195, 201 e 203 da Constituição, para dispor sobre a seguridade social, estabelece regras de transição e dá outras providê",
+"link": "#/votacao/C/1158/PR",
+"fonte": "Câmara/Senado · Dados Abertos",
+"peso": 37.2
 },
 {
 "tipo": "votacao",
@@ -241,22 +321,6 @@
 "link": "#/p/c/107283",
 "fonte": "TSE · prestação de contas",
 "peso": 31.0
-},
-{
-"tipo": "doador",
-"titulo": "Rubens Ometto Silveira Mello doou R$ 100.000 para a campanha de Pedro Lupion (PP), deputado federal eleito pelo PR em 2022",
-"texto": "Campanha arrecadou R$ 2,7 milhões no total. Doação de pessoa física é legal até 10% da renda do doador; o dado mostra quem financia, não irregularidade.",
-"link": "#/p/c/204395",
-"fonte": "TSE · prestação de contas",
-"peso": 31.0
-},
-{
-"tipo": "votacao",
-"titulo": "REQ 3672/2026 na Câmara, 396 a 41: Aprovado o Substitutivo ao Projeto de Lei Complementar nº 150, de 2022, adotado pelo relator da Comissão de Meio Ambiente e Desenvolvimento Sustentáve. Veja como votou cada deputado do PR",
-"texto": "02/12/2026. O que foi votado: Aprovado o Substitutivo ao Projeto de Lei Complementar nº 150, de 2022, adotado pelo relator da Comissão de Meio Ambiente e Desenvolvimento Sustentável, ressalvado o destaque. Sim: 396; Não: 41; Total Tema: Requer regime de urgência na apreciação do Projeto de Lei Complementar nº 150, de 2022.",
-"link": "#/votacao/C/1143/PR",
-"fonte": "Câmara/Senado · Dados Abertos",
-"peso": 19.4
 }
 ]
 }

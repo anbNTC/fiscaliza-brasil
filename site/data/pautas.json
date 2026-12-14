@@ -1,15 +1,7 @@
 {
-"gerado": "2026-12-13",
+"gerado": "2026-12-14",
 "uf": "PR",
 "itens": [
-{
-"tipo": "contra",
-"titulo": "Felipe Francischini (PODE-PR) votou contra o próprio partido 9 vezes nesta semana",
-"texto": "Voto diferente da maioria da bancada do partido nas votações nominais do Plenário.",
-"link": "#/p/c/204398",
-"fonte": "Câmara/Senado · Dados Abertos",
-"peso": 75
-},
 {
 "tipo": "votacao",
 "titulo": "PEC 287/2016 na Câmara, 212 a 174: Suprimido o texto. Veja como votou cada deputado do PR",
@@ -319,6 +311,14 @@
 "titulo": "Marcelo Eduardo Martins doou R$ 100.000 para a campanha de Gleisi (PT), deputada federal eleita pelo PR em 2022",
 "texto": "Campanha arrecadou R$ 2,6 milhões no total. Doação de pessoa física é legal até 10% da renda do doador; o dado mostra quem financia, não irregularidade.",
 "link": "#/p/c/107283",
+"fonte": "TSE · prestação de contas",
+"peso": 31.0
+},
+{
+"tipo": "doador",
+"titulo": "Rubens Ometto Silveira Mello doou R$ 100.000 para a campanha de Pedro Lupion (PP), deputado federal eleito pelo PR em 2022",
+"texto": "Campanha arrecadou R$ 2,7 milhões no total. Doação de pessoa física é legal até 10% da renda do doador; o dado mostra quem financia, não irregularidade.",
+"link": "#/p/c/204395",
 "fonte": "TSE · prestação de contas",
 "peso": 31.0
 }

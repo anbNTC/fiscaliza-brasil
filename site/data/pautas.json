@@ -67,6 +67,14 @@
 "peso": 57.4
 },
 {
+"tipo": "contra",
+"titulo": "Felipe Francischini (PODE-PR) votou contra o próprio partido 4 vezes nesta semana",
+"texto": "Voto diferente da maioria da bancada do partido nas votações nominais do Plenário.",
+"link": "#/p/c/204398",
+"fonte": "Câmara/Senado · Dados Abertos",
+"peso": 50
+},
+{
 "tipo": "cota",
 "titulo": "51% da cota de Giacobo (PSD-PR) foi para um só fornecedor",
 "texto": "Galzon Editora Grafica Ltda recebeu R$ 880.970 de um total de R$ 1,7 milhões desde 2023.",
@@ -85,10 +93,18 @@
 {
 "tipo": "cota",
 "titulo": "40% da cota de Ricardo Barros (PP-PR) foi para um só fornecedor",
-"texto": "Orn Midia Comunicação Eireli recebeu R$ 231.500 de um total de R$ 573.405 desde 2023.",
+"texto": "Orn Midia Comunicação Eireli recebeu R$ 231.500 de um total de R$ 573.655 desde 2023.",
 "link": "#/p/c/73788",
 "fonte": "Câmara · Dados Abertos (cota parlamentar)",
 "peso": 42.1
+},
+{
+"tipo": "votacao",
+"titulo": "PLP 321/2026 na Câmara, 115 a 161: Rejeitada a Emenda de Plenário n. Veja como votou cada deputado do PR",
+"texto": "15/12/2026. O que foi votado: Rejeitada a Emenda de Plenário n. 8. Sim: 115; Não: 161; Total: 276. Tema: Altera a Lei Complementar n° 214, de 16 de janeiro de 2025, que institui o Imposto sobre Bens e Serviços (IBS), a Contribuição Social sobre Bens e Serviços (CBS",
+"link": "#/votacao/C/1165/PR",
+"fonte": "Câmara/Senado · Dados Abertos",
+"peso": 41.7
 },
 {
 "tipo": "cota",
@@ -105,6 +121,22 @@
 "link": "#/p/c/204396",
 "fonte": "Câmara · Dados Abertos (cota parlamentar)",
 "peso": 40.8
+},
+{
+"tipo": "falta",
+"titulo": "Luisa Canziani (UNIÃO-PR) não registrou voto em 5 de 5 votações da semana",
+"texto": "Os dados abertos não dizem o motivo (pode ser licença, missão oficial ou ausência). Vale perguntar ao gabinete antes de publicar.",
+"link": "#/p/c/204410",
+"fonte": "Câmara/Senado · Dados Abertos",
+"peso": 40
+},
+{
+"tipo": "falta",
+"titulo": "Padovani (PP-PR) não registrou voto em 5 de 5 votações da semana",
+"texto": "Os dados abertos não dizem o motivo (pode ser licença, missão oficial ou ausência). Vale perguntar ao gabinete antes de publicar.",
+"link": "#/p/c/220706",
+"fonte": "Câmara/Senado · Dados Abertos",
+"peso": 40
 },
 {
 "tipo": "emenda",
@@ -147,14 +179,6 @@
 "peso": 35.3
 },
 {
-"tipo": "cota",
-"titulo": "Dilceu Sperafico (PP-PR) está entre os 10% de deputados que mais gastaram a cota parlamentar: R$ 2,1 milhões desde 2023",
-"texto": "Gasto típico (mediana) na Câmara: R$ 1,8 milhões.",
-"link": "#/p/c/73768",
-"fonte": "Câmara · Dados Abertos (cota parlamentar)",
-"peso": 35.1
-},
-{
 "tipo": "emenda",
 "titulo": "Vermelho (PL) mandou R$ 7,1 milhões em emendas para Tapejara, cidade onde 8.438 pessoas votaram para deputado federal",
 "texto": "Valor pago desde 2023, pelo favorecido na cidade. Vale ver no Portal da Transparência para que serviu.",
@@ -163,12 +187,12 @@
 "peso": 35.1
 },
 {
-"tipo": "contra",
-"titulo": "Flávio Arns (PSB-PR) votou contra o próprio partido 1 vez nesta semana",
-"texto": "Voto diferente da maioria da bancada do partido nas votações nominais do Plenário.",
-"link": "#/p/s/345",
-"fonte": "Câmara/Senado · Dados Abertos",
-"peso": 35
+"tipo": "cota",
+"titulo": "Dilceu Sperafico (PP-PR) está entre os 10% de deputados que mais gastaram a cota parlamentar: R$ 2,1 milhões desde 2023",
+"texto": "Gasto típico (mediana) na Câmara: R$ 1,8 milhões.",
+"link": "#/p/c/73768",
+"fonte": "Câmara · Dados Abertos (cota parlamentar)",
+"peso": 35.0
 },
 {
 "tipo": "emenda",
@@ -203,6 +227,14 @@
 "peso": 34.0
 },
 {
+"tipo": "votacao",
+"titulo": "PLP 321/2026 na Câmara, 102 a 326: Rejeitadas as Emendas de Plenário ao Substitutivo. Veja como votou cada deputado do PR",
+"texto": "15/12/2026. O que foi votado: Rejeitadas as Emendas de Plenário ao Substitutivo. Sim: 102; Não: 326; Total: 428. Tema: Altera a Lei Complementar n° 214, de 16 de janeiro de 2025, que institui o Imposto sobre Bens e Serviços (IBS), a Contribuição Social sobre Bens e Serviços (CBS",
+"link": "#/votacao/C/1164/PR",
+"fonte": "Câmara/Senado · Dados Abertos",
+"peso": 33.8
+},
+{
 "tipo": "doador",
 "titulo": "Wilson De Matos Silva Filho doou R$ 300.000 para a campanha de Luciano Ducci (PSB), deputado federal eleito pelo PR em 2022",
 "texto": "Campanha arrecadou R$ 3,1 milhões no total. Doação de pessoa física é legal até 10% da renda do doador; o dado mostra quem financia, não irregularidade.",
@@ -225,6 +257,22 @@
 "link": "#/p/s/6331",
 "fonte": "TSE · prestação de contas",
 "peso": 32.6
+},
+{
+"tipo": "votacao",
+"titulo": "PLP 321/2026 na Câmara, 361 a 105: Aprovado o Substitutivo ao Projeto de Lei Complementar nº 321, de 2026, adotado pelo relator da Comissão de Finanças e Tributação. Veja como votou cada deputado do PR",
+"texto": "15/12/2026. O que foi votado: Aprovado o Substitutivo ao Projeto de Lei Complementar nº 321, de 2026, adotado pelo relator da Comissão de Finanças e Tributação. Sim: 361; Não: 105; Total: 466. Tema: Altera a Lei Complementar n° 214, de 16 de janeiro de 2025, que institui o Imposto sobre Bens e Serviços (IBS), a Contribuição Social sobre Bens e Serviços (CBS",
+"link": "#/votacao/C/1163/PR",
+"fonte": "Câmara/Senado · Dados Abertos",
+"peso": 32.5
+},
+{
+"tipo": "votacao",
+"titulo": "MPV 1393/2026 na Câmara, 365 a 105: Aprovada a Medida Provisória nº 1.393 de 2026, na forma do Projeto de Lei de Conversão, ressalvados os destaques. Veja como votou cada deputado do PR",
+"texto": "15/12/2026. O que foi votado: Aprovada a Medida Provisória nº 1.393 de 2026, na forma do Projeto de Lei de Conversão, ressalvados os destaques. Sim: 365; Não: 105; Abstenção: 1; Total: 471. Tema: Altera a Lei nº 14.690, de 3 de outubro de 2023, para instituir a Modalidade Emergencial de Renegociação de Dívidas de Pessoas Físicas Inadimplentes - Desenrola",
+"link": "#/votacao/C/1166/PR",
+"fonte": "Câmara/Senado · Dados Abertos",
+"peso": 32.3
 },
 {
 "tipo": "doador",
@@ -273,22 +321,6 @@
 "link": "#/p/c/73788",
 "fonte": "TSE · prestação de contas",
 "peso": 31.3
-},
-{
-"tipo": "doador",
-"titulo": "Marcelo Eduardo Martins doou R$ 100.000 para a campanha de Gleisi (PT), deputada federal eleita pelo PR em 2022",
-"texto": "Campanha arrecadou R$ 2,6 milhões no total. Doação de pessoa física é legal até 10% da renda do doador; o dado mostra quem financia, não irregularidade.",
-"link": "#/p/c/107283",
-"fonte": "TSE · prestação de contas",
-"peso": 31.0
-},
-{
-"tipo": "doador",
-"titulo": "Rubens Ometto Silveira Mello doou R$ 100.000 para a campanha de Pedro Lupion (PP), deputado federal eleito pelo PR em 2022",
-"texto": "Campanha arrecadou R$ 2,7 milhões no total. Doação de pessoa física é legal até 10% da renda do doador; o dado mostra quem financia, não irregularidade.",
-"link": "#/p/c/204395",
-"fonte": "TSE · prestação de contas",
-"peso": 31.0
 }
 ]
 }

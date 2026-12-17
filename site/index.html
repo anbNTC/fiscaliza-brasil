@@ -78,6 +78,7 @@ footer a{color:var(--ink);font-weight:700;text-decoration:none}footer a:hover{te
 .cont .lb{color:var(--muted);font-family:var(--f-display);font-weight:700;font-size:.9rem;letter-spacing:.08em;text-transform:uppercase;line-height:1.35;text-align:center}
 .cont .lb span{display:block}
 .live{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;font-family:var(--f-display);font-weight:700;font-size:.82rem;letter-spacing:.08em;text-transform:uppercase;background:rgba(255,255,255,.3);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.8);box-shadow:0 6px 18px rgba(15,20,30,.08)}
+.live[hidden]{display:none}
 .live i{width:9px;height:9px;border-radius:50%;background:#1E7A47;box-shadow:0 0 0 0 rgba(30,122,71,.5);animation:vivo 1.8s infinite}
 @keyframes vivo{0%{box-shadow:0 0 0 0 rgba(30,122,71,.45)}70%{box-shadow:0 0 0 10px rgba(30,122,71,0)}100%{box-shadow:0 0 0 0 rgba(30,122,71,0)}}
 .mapa{width:100%;display:grid;gap:14px;padding:24px;border-radius:28px;background:rgba(255,255,255,.26);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);border:1px solid rgba(255,255,255,.9);box-shadow:var(--shadow),inset 0 1px 0 rgba(255,255,255,.9)}
@@ -193,7 +194,6 @@ footer a{color:var(--ink);font-weight:700;text-decoration:none}footer a:hover{te
   </div>
   <footer>Dados abertos da Câmara, do Senado, do TSE, do STF, do Banco Central, da Receita Federal e do IBGE.<br><a href="/fiscalize#/metodologia">Como calculamos</a> · <a href="/fiscalize#/privacidade">Privacidade</a> · Plataforma independente desenvolvida por: <a href="https://www.instagram.com/oabraaonery/" target="_blank" rel="noopener">@oabraaonery</a>.</footer>
 </main>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.3/dist/umd/supabase.js"></script>
 <script src="config.js"></script>
 <script src="contador.js"></script>
 <script>

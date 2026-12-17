@@ -463,11 +463,26 @@ async function sondaBR(request) {
   return new Response(JSON.stringify({ local: request.cf && request.cf.colo, pais: request.cf && request.cf.country, R }, null, 1), { headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" } });
 }
 
+/* Contador de acessos pelo próprio domínio: o navegador fala só com fiscalizaja.com.br e o servidor repassa ao Supabase.
+   Assim bloqueadores e proteções contra rastreio do navegador não escondem o contador. A chave é a pública (a mesma do config.js). */
+async function acesso(request) {
+  const cab = { "content-type": "application/json", "cache-control": "no-store" };
+  if (request.method !== "POST") return new Response("{}", { status: 405, headers: cab });
+  let b = {}; try { b = await request.json(); } catch (e) {}
+  const sess = String(b.s || "").replace(/[^a-zA-Z0-9]/g, "").slice(0, 64);
+  if (!sess) return new Response("{}", { status: 400, headers: cab });
+  try {
+    const r = await fetch("https://qdkraamzxgydvhqshgql.supabase.co/rest/v1/rpc/registrar_acesso", { method: "POST", headers: { apikey: "sb_publishable_UgydVnc8RjqpAa31F-ao7w_vTdRMl11", "content-type": "application/json" }, body: JSON.stringify({ p_sessao: sess, p_conta: b.c !== false }) });
+    return new Response(await r.text(), { status: r.status, headers: cab });
+  } catch (e) { return new Response("{}", { status: 502, headers: cab }); }
+}
+
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
     // a antiga página "Paraná em detalhe" virou parte das fichas nacionais
     if (/^\/parana(\.html)?\/?$/.test(url.pathname)) return Response.redirect(url.origin + "/fiscalize#/uf/PR", 301);
+    if (url.pathname === "/api/acesso") return acesso(request);
     if (url.pathname === "/api/noticias") return noticias(request, ctx);
     if (url.pathname === "/api/tendencias") return tendencias(request, ctx);
     if (url.pathname === "/api/regional") return regional(request, ctx);

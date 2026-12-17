@@ -9,9 +9,11 @@
   const avisa = (d) => ouvintes.forEach((f) => { try { f(d); } catch (e) {} });
   let contou = false;
   const chama = async (conta, tentativa) => {
-    if (!C.url || !C.key) return null;
     try {
-      const r = await fetch(C.url + "/rest/v1/rpc/registrar_acesso", { method: "POST", headers: { apikey: C.key, "Content-Type": "application/json" }, body: JSON.stringify({ p_sessao: sess, p_conta: conta }) });
+      /* 1º pelo próprio site (/api/acesso); se falhar, direto no Supabase */
+      let r = null;
+      try { r = await fetch("/api/acesso", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ s: sess, c: conta }), cache: "no-store" }); } catch (e) {}
+      if ((!r || !r.ok) && C.url && C.key) r = await fetch(C.url + "/rest/v1/rpc/registrar_acesso", { method: "POST", headers: { apikey: C.key, "Content-Type": "application/json" }, body: JSON.stringify({ p_sessao: sess, p_conta: conta }) });
       if (r.ok) { const d = await r.json(); if (d && typeof d.total !== "undefined") { if (conta) contou = true; window.FB_ACESSOS = d; avisa(d); return d; } }
     } catch (e) {}
     tentativa = (tentativa || 0) + 1;

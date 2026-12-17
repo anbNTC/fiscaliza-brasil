@@ -1,5 +1,5 @@
 {
-"gerado": "2026-12-16",
+"gerado": "2026-12-17",
 "uf": "PR",
 "itens": [
 {
@@ -35,6 +35,14 @@
 "peso": 60.1
 },
 {
+"tipo": "contra",
+"titulo": "Felipe Francischini (PODE-PR) votou contra o próprio partido 6 vezes nesta semana",
+"texto": "Voto diferente da maioria da bancada do partido nas votações nominais do Plenário.",
+"link": "#/p/c/204398",
+"fonte": "Câmara/Senado · Dados Abertos",
+"peso": 60
+},
+{
 "tipo": "votacao",
 "titulo": "PEC 287/2016 na Câmara, 356 a 116: Aprovada, em primeiro turno, a Proposta de Emenda à Constituição nº 26, de 2026, ressalvados os destaques. Veja como votou cada deputado do PR",
 "texto": "10/12/2026. O que foi votado: Aprovada, em primeiro turno, a Proposta de Emenda à Constituição nº 26, de 2026, ressalvados os destaques. Sim: 356; Não: 116; Abstenção: 3; Total: 475. Tema: Altera os arts. 37, 40, 109, 149, 167, 195, 201 e 203 da Constituição, para dispor sobre a seguridade social, estabelece regras de transição e dá outras providê",
@@ -67,20 +75,28 @@
 "peso": 57.4
 },
 {
-"tipo": "contra",
-"titulo": "Felipe Francischini (PODE-PR) votou contra o próprio partido 4 vezes nesta semana",
-"texto": "Voto diferente da maioria da bancada do partido nas votações nominais do Plenário.",
-"link": "#/p/c/204398",
+"tipo": "votacao",
+"titulo": "PL 3716/2026 na Câmara, 245 a 206: Aprovada a Preferência. Veja como votou cada deputado do PR",
+"texto": "16/12/2026. O que foi votado: Aprovada a Preferência. Sim: 245; Não: 206; Abstenção: 2; Total: 453. Tema: Revoga dispositivo da Lei nº 10.848, de 15 de março de 2004.",
+"link": "#/votacao/C/1172/PR",
 "fonte": "Câmara/Senado · Dados Abertos",
-"peso": 50
+"peso": 55.7
 },
 {
 "tipo": "cota",
-"titulo": "51% da cota de Giacobo (PSD-PR) foi para um só fornecedor",
-"texto": "Galzon Editora Grafica Ltda recebeu R$ 880.970 de um total de R$ 1,7 milhões desde 2023.",
+"titulo": "59% da cota de Giacobo (PSD-PR) foi para um só fornecedor",
+"texto": "Galzon Editora Grafica Ltda recebeu R$ 880.970 de um total de R$ 1,5 milhões desde 2023.",
 "link": "#/p/c/74383",
 "fonte": "Câmara · Dados Abertos (cota parlamentar)",
-"peso": 45.4
+"peso": 47.7
+},
+{
+"tipo": "cota",
+"titulo": "47% da cota de Ricardo Barros (PP-PR) foi para um só fornecedor",
+"texto": "Orn Midia Comunicação Eireli recebeu R$ 231.500 de um total de R$ 491.167 desde 2023.",
+"link": "#/p/c/73788",
+"fonte": "Câmara · Dados Abertos (cota parlamentar)",
+"peso": 44.1
 },
 {
 "tipo": "votacao",
@@ -92,9 +108,9 @@
 },
 {
 "tipo": "cota",
-"titulo": "40% da cota de Ricardo Barros (PP-PR) foi para um só fornecedor",
-"texto": "Orn Midia Comunicação Eireli recebeu R$ 231.500 de um total de R$ 573.655 desde 2023.",
-"link": "#/p/c/73788",
+"titulo": "40% da cota de Vermelho (PL-PR) foi para um só fornecedor",
+"texto": "3Front Comunicacao Ltda recebeu R$ 747.259 de um total de R$ 1,9 milhões desde 2023.",
+"link": "#/p/c/204396",
 "fonte": "Câmara · Dados Abertos (cota parlamentar)",
 "peso": 42.1
 },
@@ -108,35 +124,43 @@
 },
 {
 "tipo": "cota",
-"titulo": "37% da cota de Sandro Alex (PSD-PR) foi para um só fornecedor",
-"texto": "Kd Comunicacoes Ltda recebeu R$ 90.000 de um total de R$ 245.770 desde 2023.",
+"titulo": "39% da cota de Sandro Alex (PSD-PR) foi para um só fornecedor",
+"texto": "Kd Comunicacoes Ltda recebeu R$ 90.000 de um total de R$ 233.252 desde 2023.",
 "link": "#/p/c/160621",
 "fonte": "Câmara · Dados Abertos (cota parlamentar)",
-"peso": 41.0
+"peso": 41.6
 },
 {
 "tipo": "cota",
-"titulo": "36% da cota de Vermelho (PL-PR) foi para um só fornecedor",
-"texto": "3Front Comunicacao Ltda recebeu R$ 747.259 de um total de R$ 2,1 milhões desde 2023.",
-"link": "#/p/c/204396",
+"titulo": "32% da cota de Filipe Barros (PL-PR) foi para um só fornecedor",
+"texto": "Canaa Imóveis Ltda recebeu R$ 412.305 de um total de R$ 1,3 milhões desde 2023.",
+"link": "#/p/c/204411",
 "fonte": "Câmara · Dados Abertos (cota parlamentar)",
-"peso": 40.8
+"peso": 39.7
 },
 {
-"tipo": "falta",
-"titulo": "Luisa Canziani (UNIÃO-PR) não registrou voto em 5 de 5 votações da semana",
-"texto": "Os dados abertos não dizem o motivo (pode ser licença, missão oficial ou ausência). Vale perguntar ao gabinete antes de publicar.",
-"link": "#/p/c/204410",
-"fonte": "Câmara/Senado · Dados Abertos",
-"peso": 40
-},
-{
-"tipo": "falta",
-"titulo": "Padovani (PP-PR) não registrou voto em 5 de 5 votações da semana",
-"texto": "Os dados abertos não dizem o motivo (pode ser licença, missão oficial ou ausência). Vale perguntar ao gabinete antes de publicar.",
+"tipo": "cota",
+"titulo": "32% da cota de Padovani (PP-PR) foi para um só fornecedor",
+"texto": "Araucar - Locação De Veículos Ltda recebeu R$ 381.659 de um total de R$ 1,2 milhões desde 2023.",
 "link": "#/p/c/220706",
+"fonte": "Câmara · Dados Abertos (cota parlamentar)",
+"peso": 39.6
+},
+{
+"tipo": "cota",
+"titulo": "32% da cota de Welter (PT-PR) foi para um só fornecedor",
+"texto": "Zocca & Silva Ltda Me recebeu R$ 506.000 de um total de R$ 1,6 milhões desde 2023.",
+"link": "#/p/c/224333",
+"fonte": "Câmara · Dados Abertos (cota parlamentar)",
+"peso": 39.5
+},
+{
+"tipo": "votacao",
+"titulo": "PL 6461/2019 na Câmara, 243 a 155: Aprovada a Emenda do Senado Federal ao Projeto de Lei nº 6.461, de 2019. Veja como votou cada deputado do PR",
+"texto": "16/12/2026. O que foi votado: Aprovada a Emenda do Senado Federal ao Projeto de Lei nº 6.461, de 2019. Sim: 243; Não: 155; Total: 398. Tema: Institui o Estatuto do Aprendiz e dá outras providências.",
+"link": "#/votacao/C/1170/PR",
 "fonte": "Câmara/Senado · Dados Abertos",
-"peso": 40
+"peso": 38.9
 },
 {
 "tipo": "emenda",
@@ -164,18 +188,26 @@
 },
 {
 "tipo": "votacao",
+"titulo": "PL 8085/2014 na Câmara, 221 a 129: Mantido o texto. Veja como votou cada deputado do PR",
+"texto": "16/12/2026. O que foi votado: Mantido o texto. Sim: 221; Não: 129; Abstenção: 3; Total: 353. Tema: Altera a Lei nº 9.503, de 23 de setembro de 1997, que institui o Código de Trânsito Brasileiro, para instituir a obrigatoriedade da prática de direção veicular ",
+"link": "#/votacao/C/1173/PR",
+"fonte": "Câmara/Senado · Dados Abertos",
+"peso": 36.9
+},
+{
+"tipo": "cota",
+"titulo": "Dilceu Sperafico (PP-PR) está entre os 10% de deputados que mais gastaram a cota parlamentar: R$ 2,0 milhões desde 2023",
+"texto": "Gasto típico (mediana) na Câmara: R$ 1,6 milhões.",
+"link": "#/p/c/73768",
+"fonte": "Câmara · Dados Abertos (cota parlamentar)",
+"peso": 35.5
+},
+{
+"tipo": "votacao",
 "titulo": "PL 6155/2026 na Câmara, 361 a 122: Aprovado o Substitutivo ao Projeto de Lei nº 6.155, de 2026, adotado pelo relator da Comissão de Comunicação, ressalvados os destaques. Veja como votou cada deputado do PR",
 "texto": "09/12/2026. O que foi votado: Aprovado o Substitutivo ao Projeto de Lei nº 6.155, de 2026, adotado pelo relator da Comissão de Comunicação, ressalvados os destaques. Sim: 361; Não: 122; Abstenção: 2; Total: 485. Tema: Institui a Contribuição de Intervenção no Domínio Econômico devida por agentes econômicos de grande porte da economia digital que realizam serviços digitais de ",
 "link": "#/votacao/C/1150/PR",
 "fonte": "Câmara/Senado · Dados Abertos",
-"peso": 35.3
-},
-{
-"tipo": "cota",
-"titulo": "Diego Garcia (UNIÃO-PR) está entre os 10% de deputados que mais gastaram a cota parlamentar: R$ 2,1 milhões desde 2023",
-"texto": "Gasto típico (mediana) na Câmara: R$ 1,8 milhões.",
-"link": "#/p/c/178929",
-"fonte": "Câmara · Dados Abertos (cota parlamentar)",
 "peso": 35.3
 },
 {
@@ -185,14 +217,6 @@
 "link": "#/cidade/PR/79111",
 "fonte": "Portal da Transparência (CGU) · TSE",
 "peso": 35.1
-},
-{
-"tipo": "cota",
-"titulo": "Dilceu Sperafico (PP-PR) está entre os 10% de deputados que mais gastaram a cota parlamentar: R$ 2,1 milhões desde 2023",
-"texto": "Gasto típico (mediana) na Câmara: R$ 1,8 milhões.",
-"link": "#/p/c/73768",
-"fonte": "Câmara · Dados Abertos (cota parlamentar)",
-"peso": 35.0
 },
 {
 "tipo": "emenda",
@@ -297,30 +321,6 @@
 "link": "#/p/c/160592",
 "fonte": "TSE · prestação de contas",
 "peso": 31.8
-},
-{
-"tipo": "doador",
-"titulo": "Natan Sperafico doou R$ 152.106 para a campanha de Dilceu Sperafico (PP), deputado federal eleito pelo PR em 2022",
-"texto": "Campanha arrecadou R$ 1,6 milhões no total. Doação de pessoa física é legal até 10% da renda do doador; o dado mostra quem financia, não irregularidade.",
-"link": "#/p/c/73768",
-"fonte": "TSE · prestação de contas",
-"peso": 31.5
-},
-{
-"tipo": "doador",
-"titulo": "Arnoldo Hammerschmidt doou R$ 150.000 para a campanha de Sérgio Souza (MDB), deputado federal eleito pelo PR em 2022",
-"texto": "Campanha arrecadou R$ 3,1 milhões no total. Doação de pessoa física é legal até 10% da renda do doador; o dado mostra quem financia, não irregularidade.",
-"link": "#/p/c/178933",
-"fonte": "TSE · prestação de contas",
-"peso": 31.5
-},
-{
-"tipo": "doador",
-"titulo": "Valdinei Antonio Da Silva doou R$ 130.000 para a campanha de Ricardo Barros (PP), deputado federal eleito pelo PR em 2022",
-"texto": "Campanha arrecadou R$ 1,8 milhões no total. Doação de pessoa física é legal até 10% da renda do doador; o dado mostra quem financia, não irregularidade.",
-"link": "#/p/c/73788",
-"fonte": "TSE · prestação de contas",
-"peso": 31.3
 }
 ]
 }

@@ -219,7 +219,10 @@ async function feedsGuardados(request, ctx, chaveTxt, fontes, opt, minutos, filt
   const cache = caches.default; const chave = new Request(new URL(chaveTxt, request.url).toString());
   const salvar = async () => { const res = await Promise.all(fontes.map((f) => busca(f, opt)));
     let itens = []; res.forEach((r, i) => itens.push(...(filtro ? filtro(r.itens, fontes[i]) : r.itens)));
-    const body = JSON.stringify({ gerado: new Date().toISOString(), fontes: fontes.map((f, i) => ({ id: f[0], nome: f[1], ok: res[i].ok })), itens: recentes(itens, opt.dias || 3, opt.max || 120) });
+    const lista = recentes(itens, opt.dias || 3, opt.max || 120);
+    /* opt.alta: agrupa a mesma notícia publicada por veículos diferentes (o assunto do momento no estado) */
+    const alta = opt.alta ? emAlta(lista).filter((g) => g.n >= 2).slice(0, 5).map((g) => ({ ids: g.ids, n: g.n, ult: g.ult })) : undefined;
+    const body = JSON.stringify({ gerado: new Date().toISOString(), fontes: fontes.map((f, i) => ({ id: f[0], nome: f[1], ok: res[i].ok })), itens: lista, alta });
     await guarda(cache, chave, body); return body; };
   const hit = await cache.match(chave);
   if (hit) { if (Date.now() - Number(hit.headers.get("x-gerado") || 0) > minutos * 6e4) ctx.waitUntil(salvar().catch(() => {})); return jresp(await hit.text(), 120); }
@@ -229,7 +232,7 @@ async function regional(request, ctx) {
   const uf = (new URL(request.url).searchParams.get("uf") || "").toUpperCase();
   if (!G1[uf]) return new Response(JSON.stringify({ erro: "uf inválida" }), { status: 400, headers: { "content-type": "application/json" } });
   const fontes = [["g1" + uf.toLowerCase(), "g1 " + uf, "", ["https://g1.globo.com/rss/g1/" + G1[uf] + "/"], true], ...(REG[uf] || []).map(([id, n, u, f]) => [id, n, "", [u], f])];
-  return feedsGuardados(request, ctx, "/api/regional?v=1&uf=" + uf, fontes, { max: 60 }, 6);
+  return feedsGuardados(request, ctx, "/api/regional?v=2&uf=" + uf, fontes, { max: 60, alta: true }, 6);
 }
 async function videos(request, ctx) {
   const fontes = [...VIDEOS.map(([id, n, u, f]) => ["v-" + id, n, "Vídeos", [u], f]), ...PODCASTS.map(([id, n, u]) => ["p-" + id, n, "Podcasts", [u], false])];

@@ -281,6 +281,7 @@ async function estado(uf){
   M.innerHTML=`<section class="card glass"><a class="muted small" href="#/mapa">← Mapa</a><span class="kick">Estado</span><h1>${esc(u.nome)}</h1><span class="fx"></span>
     <p class="muted" style="margin:0">Quem representa ${esc(u.nome)}: governador, ${sens.length} senadores, ${deps.length} deputados federais e ${DEA.length} deputados ${uf==="DF"?"distritais":"estaduais"}.${PL?"":" Os eleitos em 2026 tomam posse em 6 de janeiro (governador) e 1º de fevereiro de 2027 (deputados e senadores)."}</p>
     <div class="tabs" role="group" aria-label="Período"><button class="tab" data-t="atual" aria-pressed="${st==="atual"}">Mandato atual</button><button class="tab" data-t="26" aria-pressed="${st==="26"}">${PL?"Mandato anterior":"Eleitos em 2026"}</button></div></section>
+   <div id="notuf"></div>
    <div id="est"></div>
    <section class="card glass"><h2>Cidades de ${esc(u.nome)}</h2><p class="muted small" style="margin:0">Prefeito, vice e vereadores eleitos em 2024 em cada uma das ${Object.keys(D.mun).length} cidades.</p>
     <div class="filter"><input id="fc" type="search" placeholder="Filtrar cidade" aria-label="Filtrar cidade"></div><div class="res" id="lc"></div></section>`;
@@ -313,13 +314,31 @@ async function estado(uf){
        <section class="card glass"><h2>Deputados federais eleitos <span class="muted small">(${D.df26.length})</span></h2><div class="people">${D.df26.map((p,i)=>pcard(`#/p/f/${uf}/26/${i}`,title(p[0]),partido(p),ftse(p,2026,uf))).join("")}</div><p class="src">Fonte: ${FONTE_TSE}</p></section>
        <section class="card glass"><h2>Deputados ${uf==="DF"?"distritais":"estaduais"} eleitos <span class="muted small">(${D.de26.length})</span></h2><div class="people">${D.de26.map((p,i)=>pcard(`#/p/e/${uf}/26/${i}`,title(p[0]),partido(p),ftse(p,2026,uf))).join("")}</div><p class="src">Fonte: ${FONTE_TSE}</p></section>`;
     }};
-  document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>draw(b.dataset.t));draw(st);
+  document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>draw(b.dataset.t));draw(st);noticiasUF(uf,u.nome);
   const cs=Object.entries(D.mun).sort((a,b)=>a[1][0].localeCompare(b[1][0]));
   const lc=$("#lc"),fc=$("#fc");let lim=30;
   const list=()=>{const q=norm(fc.value);const f=cs.filter(([,m])=>!q||norm(m[0]).includes(q));
     lc.innerHTML=f.slice(0,lim).map(([ue,m])=>`<a href="#/cidade/${uf}/${ue}"><span><b>${esc(title(m[0]))}</b> <span class="muted small">${m[1]?esc(title(m[1][0]))+" ("+esc(m[1][2])+")":""}</span></span><small>${m[3].length} vereadores</small></a>`).join("")+(f.length>lim?`<button class="btn o more" id="mc">Ver mais ${f.length-lim} cidades</button>`:"");
     const mc=$("#mc");if(mc)mc.onclick=()=>{lim+=60;list()}};
   fc.oninput=()=>{lim=30;list()};list();
+}
+/* Notícias do momento no estado: as manchetes de política dos veículos do estado (RSS), com o assunto que mais veículos publicaram primeiro. Vem de /api/regional. */
+async function noticiasUF(uf,nome){
+  const box=$("#notuf");if(!box)return;
+  const quando=iso=>{const m=Math.round((Date.now()-Date.parse(iso))/6e4);if(m<60)return m<1?"agora":"há "+m+" min";const h=Math.floor(m/60);if(h<24)return "há "+h+" h";return new Date(iso).toLocaleDateString("pt-BR",{day:"2-digit",month:"2-digit"})};
+  try{
+    const r=await fetch("/api/regional?uf="+uf,{cache:"no-store"});if(!r.ok)throw 0;const j=await r.json();if(!$("#notuf"))return;
+    const N=Object.fromEntries(j.fontes.map(f=>[f.id,f.nome]));const I=j.itens||[];if(!I.length)return;
+    const usados=new Set();
+    const alta=(j.alta||[]).map(g=>{g.ids.forEach(i=>usados.add(i));const L=g.ids.map(i=>I[i]).filter(Boolean);return{t:L[0],L,n:g.n}}).filter(g=>g.t);
+    const rec=I.map((x,i)=>[x,i]).filter(([,i])=>!usados.has(i)).slice(0,alta.length?4:6).map(([x])=>x);
+    const linha=(x,extra)=>`<a class="prow" href="${esc(x.l)}" target="_blank" rel="noopener" style="grid-template-columns:minmax(0,1fr) auto"><span><b>${esc(x.t)}</b><br><small>${extra||esc(N[x.s]||x.s)+" · "+quando(x.d)}</small></span><i>↗</i></a>`;
+    box.innerHTML=`<section class="card glass"><h2>Política ${esc(deUF(nome).replace(/^do /,"no ").replace(/^da /,"na ").replace(/^de /,"em "))} agora</h2>
+      <p class="muted small" style="margin:0 0 8px">As manchetes de política dos veículos ${esc(deUF(nome))}. Primeiro, os assuntos que mais de um veículo publicou.</p>
+      ${alta.length?`<div>${alta.map(g=>linha(g.t,`<span class="chip warn" style="padding:1px 8px">Em alta · ${g.n} veículos</span> ${[...new Set(g.L.map(x=>N[x.s]||x.s))].map(esc).join(", ")} · ${quando(g.L[0].d)}`)).join("")}</div>`:""}
+      <div>${rec.map(x=>linha(x)).join("")}</div>
+      <p class="src">Fontes: ${j.fontes.filter(f=>f.ok).map(f=>esc(f.nome)).join(", ")}. Cada manchete abre a matéria no site do veículo, que é o dono do conteúdo. <a href="#/agora">Mais notícias →</a></p></section>`;
+  }catch(e){}
 }
 async function cidade(uf,ue){
   setNav("mapa");await loadBR();const D=await loadUF(uf);const m=D.mun[ue];if(!m)return notFound();

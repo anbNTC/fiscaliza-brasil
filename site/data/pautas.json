@@ -1,5 +1,5 @@
 {
-"gerado": "2026-12-22",
+"gerado": "2026-12-23",
 "uf": "PR",
 "itens": [
 {
@@ -59,6 +59,14 @@
 "peso": 35
 },
 {
+"tipo": "cota",
+"titulo": "Sargento Fahur (PL-PR) está entre os 10% de deputados que mais gastaram a cota parlamentar: R$ -325.470 desde 2023",
+"texto": "Gasto típico (mediana) na Câmara: R$ -1.192.414.",
+"link": "#/p/c/204387",
+"fonte": "Câmara · Dados Abertos (cota parlamentar)",
+"peso": 35.0
+},
+{
 "tipo": "emenda",
 "titulo": "Luciano Ducci (PSB) mandou R$ 7,0 milhões em emendas para Engenheiro Beltrão, cidade onde 7.736 pessoas votaram para deputado federal",
 "texto": "Valor pago desde 2023, pelo favorecido na cidade. Vale ver no Portal da Transparência para que serviu.",
@@ -115,6 +123,14 @@
 "peso": 33.0
 },
 {
+"tipo": "cota",
+"titulo": "Leandre (PSD-PR) está entre os 10% de deputados que mais gastaram a cota parlamentar: R$ -247.377 desde 2023",
+"texto": "Gasto típico (mediana) na Câmara: R$ -1.192.414.",
+"link": "#/p/c/178832",
+"fonte": "Câmara · Dados Abertos (cota parlamentar)",
+"peso": 32.6
+},
+{
 "tipo": "doador",
 "titulo": "Ricardo Augusto Guerra doou R$ 259.000 para a campanha de Sergio Moro (UNIÃO), senador eleito pelo PR em 2022",
 "texto": "Campanha arrecadou R$ 5,3 milhões no total. Doação de pessoa física é legal até 10% da renda do doador; o dado mostra quem financia, não irregularidade.",
@@ -128,14 +144,6 @@
 "texto": "15/12/2026. O que foi votado: Aprovado o Substitutivo ao Projeto de Lei Complementar nº 321, de 2026, adotado pelo relator da Comissão de Finanças e Tributação. Sim: 361; Não: 105; Total: 466. Tema: Altera a Lei Complementar n° 214, de 16 de janeiro de 2025, que institui o Imposto sobre Bens e Serviços (IBS), a Contribuição Social sobre Bens e Serviços (CBS",
 "link": "#/votacao/C/1163/PR",
 "fonte": "Câmara/Senado · Dados Abertos",
-"peso": 32.5
-},
-{
-"tipo": "cota",
-"titulo": "Leandre (PSD-PR) está entre os 10% de deputados que mais gastaram a cota parlamentar: R$ -240.807 desde 2023",
-"texto": "Gasto típico (mediana) na Câmara: R$ -1.192.414.",
-"link": "#/p/c/178832",
-"fonte": "Câmara · Dados Abertos (cota parlamentar)",
 "peso": 32.5
 },
 {
@@ -163,20 +171,20 @@
 "peso": 32.0
 },
 {
-"tipo": "cota",
-"titulo": "Sandro Alex (PSD-PR) está entre os 10% de deputados que mais gastaram a cota parlamentar: R$ -218.824 desde 2023",
-"texto": "Gasto típico (mediana) na Câmara: R$ -1.192.414.",
-"link": "#/p/c/160621",
-"fonte": "Câmara · Dados Abertos (cota parlamentar)",
-"peso": 31.8
-},
-{
 "tipo": "doador",
 "titulo": "Odacir Antonelli doou R$ 175.000 para a campanha de Zeca Dirceu (PT), deputado federal eleito pelo PR em 2022",
 "texto": "Campanha arrecadou R$ 2,8 milhões no total. Doação de pessoa física é legal até 10% da renda do doador; o dado mostra quem financia, não irregularidade.",
 "link": "#/p/c/160592",
 "fonte": "TSE · prestação de contas",
 "peso": 31.8
+},
+{
+"tipo": "cota",
+"titulo": "Sandro Alex (PSD-PR) está entre os 10% de deputados que mais gastaram a cota parlamentar: R$ -218.824 desde 2023",
+"texto": "Gasto típico (mediana) na Câmara: R$ -1.192.414.",
+"link": "#/p/c/160621",
+"fonte": "Câmara · Dados Abertos (cota parlamentar)",
+"peso": 31.7
 },
 {
 "tipo": "doador",

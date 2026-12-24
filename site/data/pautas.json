@@ -1,5 +1,5 @@
 {
-"gerado": "2026-12-23",
+"gerado": "2026-12-24",
 "uf": "PR",
 "itens": [
 {
@@ -60,8 +60,8 @@
 },
 {
 "tipo": "cota",
-"titulo": "Sargento Fahur (PL-PR) está entre os 10% de deputados que mais gastaram a cota parlamentar: R$ -325.470 desde 2023",
-"texto": "Gasto típico (mediana) na Câmara: R$ -1.192.414.",
+"titulo": "Sargento Fahur (PL-PR) está entre os 10% de deputados que mais gastaram a cota parlamentar: R$ -663.387 desde 2023",
+"texto": "Gasto típico (mediana) na Câmara: R$ -1.572.590.",
 "link": "#/p/c/204387",
 "fonte": "Câmara · Dados Abertos (cota parlamentar)",
 "peso": 35.0
@@ -124,9 +124,9 @@
 },
 {
 "tipo": "cota",
-"titulo": "Leandre (PSD-PR) está entre os 10% de deputados que mais gastaram a cota parlamentar: R$ -247.377 desde 2023",
-"texto": "Gasto típico (mediana) na Câmara: R$ -1.192.414.",
-"link": "#/p/c/178832",
+"titulo": "Ricardo Barros (PP-PR) está entre os 10% de deputados que mais gastaram a cota parlamentar: R$ -506.167 desde 2023",
+"texto": "Gasto típico (mediana) na Câmara: R$ -1.572.590.",
+"link": "#/p/c/73788",
 "fonte": "Câmara · Dados Abertos (cota parlamentar)",
 "peso": 32.6
 },
@@ -179,14 +179,6 @@
 "peso": 31.8
 },
 {
-"tipo": "cota",
-"titulo": "Sandro Alex (PSD-PR) está entre os 10% de deputados que mais gastaram a cota parlamentar: R$ -218.824 desde 2023",
-"texto": "Gasto típico (mediana) na Câmara: R$ -1.192.414.",
-"link": "#/p/c/160621",
-"fonte": "Câmara · Dados Abertos (cota parlamentar)",
-"peso": 31.7
-},
-{
 "tipo": "doador",
 "titulo": "Natan Sperafico doou R$ 152.106 para a campanha de Dilceu Sperafico (PP), deputado federal eleito pelo PR em 2022",
 "texto": "Campanha arrecadou R$ 1,6 milhões no total. Doação de pessoa física é legal até 10% da renda do doador; o dado mostra quem financia, não irregularidade.",
@@ -228,19 +220,35 @@
 },
 {
 "tipo": "cota",
-"titulo": "Beto Preto (PSD-PR) está entre os 10% de deputados que mais gastaram a cota parlamentar: R$ -191.676 desde 2023",
-"texto": "Gasto típico (mediana) na Câmara: R$ -1.192.414.",
+"titulo": "Beto Preto (PSD-PR) está entre os 10% de deputados que mais gastaram a cota parlamentar: R$ -384.216 desde 2023",
+"texto": "Gasto típico (mediana) na Câmara: R$ -1.572.590.",
 "link": "#/p/c/220698",
 "fonte": "Câmara · Dados Abertos (cota parlamentar)",
-"peso": 30.9
+"peso": 30.8
 },
 {
 "tipo": "cota",
-"titulo": "Ricardo Barros (PP-PR) está entre os 10% de deputados que mais gastaram a cota parlamentar: R$ -168.593 desde 2023",
-"texto": "Gasto típico (mediana) na Câmara: R$ -1.192.414.",
-"link": "#/p/c/73788",
+"titulo": "Itamar Paim (PL-PR) está entre os 10% de deputados que mais gastaram a cota parlamentar: R$ -381.096 desde 2023",
+"texto": "Gasto típico (mediana) na Câmara: R$ -1.572.590.",
+"link": "#/p/c/225846",
 "fonte": "Câmara · Dados Abertos (cota parlamentar)",
-"peso": 30.2
+"peso": 30.7
+},
+{
+"tipo": "cota",
+"titulo": "Leandre (PSD-PR) está entre os 10% de deputados que mais gastaram a cota parlamentar: R$ -282.003 desde 2023",
+"texto": "Gasto típico (mediana) na Câmara: R$ -1.572.590.",
+"link": "#/p/c/178832",
+"fonte": "Câmara · Dados Abertos (cota parlamentar)",
+"peso": 29.3
+},
+{
+"tipo": "cota",
+"titulo": "Sandro Alex (PSD-PR) está entre os 10% de deputados que mais gastaram a cota parlamentar: R$ -233.272 desde 2023",
+"texto": "Gasto típico (mediana) na Câmara: R$ -1.572.590.",
+"link": "#/p/c/160621",
+"fonte": "Câmara · Dados Abertos (cota parlamentar)",
+"peso": 28.5
 },
 {
 "tipo": "votacao",

@@ -1,0 +1,82 @@
+"""Câmara dos Deputados · discursos de cada deputado em exercício desde fevereiro de 2023, com o link oficial do vídeo.
+Fonte: dadosabertos.camara.leg.br/api/v2/deputados/{id}/discursos (campos urlVideo, urlAudio, urlTexto, sumario, keywords).
+Grava em c/{UF}.json o campo "disc": {"n", "ano": {ano: n}, "tipos": {tipo: n}, "kw": [[assunto, n]],
+  "ult": [[data, tipo, resumo, link do vídeo ou do texto, "v" se o link é vídeo]]}.
+É pesado (centenas de páginas): roda de novo só quando a última coleta tem 6 dias ou mais (ou com FORCA=1).
+Se a Câmara falhar para um deputado, o "disc" antigo dele fica."""
+import os, json, re, time, datetime
+from collections import Counter, defaultdict
+from pathlib import Path
+import requests
+
+D = Path(__file__).resolve().parents[1] / "site" / "data"
+MARCA = D / "_disc_camara.txt"
+H = {"user-agent": "Mozilla/5.0 (FiscalizaBrasil/1.0; +https://fiscalizaja.com.br)", "accept": "application/json"}
+S = requests.Session(); S.headers.update(H)
+API = "https://dadosabertos.camara.leg.br/api/v2"
+GENERICO = {"discurso", "comentário", "defesa", "registro", "crítica", "câmara dos deputados", "brasil", "governo federal", "projeto de lei", "votação",
+            "aprovação", "orientação de bancada", "encaminhamento de votação", "deputado", "sessão", "plenário", "requerimento", "importância", "apoio",
+            "pedido", "elogio", "homenagem", "proposta", "parecer", "emenda", "matéria", "pauta", "voto favorável", "voto contrário", "maioria parlamentar",
+            "minoria parlamentar", "substitutivo", "projeto de lei ordinária", "medida provisória", "proposta de emenda à constituição"}
+
+
+def get(u, params=None):
+    for k in range(4):
+        try:
+            r = S.get(u, params=params, timeout=90)
+            if r.status_code == 404: return None
+            if r.ok: return r.json()
+        except Exception as e: print(u, repr(e)[:100], flush=True)
+        time.sleep(4 * (k + 1))
+    raise RuntimeError("Câmara não respondeu: " + u)
+
+
+def discursos(idd):
+    hoje = datetime.date.today().isoformat()
+    tipos = Counter(); anos = Counter(); kw = Counter(); n = 0; ult = []
+    pag = 1
+    while True:
+        j = get(f"{API}/deputados/{idd}/discursos", {"dataInicio": "2023-02-01", "dataFim": hoje, "ordenarPor": "dataHoraInicio", "ordem": "DESC", "itens": 100, "pagina": pag}) or {}
+        L = j.get("dados") or []
+        for x in L:
+            n += 1; data = (x.get("dataHoraInicio") or "")[:10]; anos[data[:4]] += 1
+            tipo = (x.get("tipoDiscurso") or "Outros").strip(); tipos[tipo] += 1
+            for t in re.split(r"[,;.\n]", x.get("keywords") or ""):
+                t = t.strip()
+                if 3 < len(t) < 40 and t.lower() not in GENERICO: kw[t[:1].upper() + t[1:].lower()] += 1
+            if len(ult) < 12:
+                v = (x.get("urlVideo") or "").strip(); tx = (x.get("urlTexto") or "").strip()
+                ult.append([data, tipo, " ".join((x.get("sumario") or "").split())[:220], v or tx, "v" if v else ""])
+        if len(L) < 100 or pag >= 30: break
+        pag += 1; time.sleep(0.25)
+    return {"n": n, "ano": dict(sorted(anos.items())), "tipos": dict(tipos.most_common()), "kw": [[k, v] for k, v in kw.most_common(12)], "ult": ult}
+
+
+def main():
+    if os.environ.get("FORCA") != "1" and MARCA.exists():
+        try:
+            dias = (datetime.date.today() - datetime.date.fromisoformat(MARCA.read_text().strip())).days
+            if dias < 6: print(f"Discursos da Câmara coletados há {dias} dia(s): fica para depois."); return
+        except Exception: pass
+    BR = json.load(open(D / "br.json")); por_uf = defaultdict(dict); erros = 0; com_video = 0
+    for i, d in enumerate(BR["dep"]):
+        idd, uf = str(d[0]), d[3]
+        try:
+            x = discursos(idd); por_uf[uf][idd] = x; com_video += any(u[4] for u in x["ult"])
+        except Exception as e: print(d[1], repr(e)[:120]); erros += 1
+        time.sleep(0.2)
+        if i % 100 == 99: print(i + 1, "deputados", flush=True)
+    n = 0
+    for uf, novos in por_uf.items():
+        p = D / "c" / f"{uf}.json"
+        try: X = json.load(open(p))
+        except Exception: continue
+        for k, v in novos.items():
+            if k in X: X[k]["disc"] = v; n += 1
+        json.dump(X, open(p, "w"), ensure_ascii=False, separators=(",", ":"))
+    print(f"Discursos: {n} deputados atualizados · {com_video} com vídeo oficial nos últimos discursos · {erros} falhas")
+    if n and erros < 50: MARCA.write_text(datetime.date.today().isoformat())
+
+
+if __name__ == "__main__":
+    main()

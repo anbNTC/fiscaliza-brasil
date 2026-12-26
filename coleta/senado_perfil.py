@@ -45,7 +45,7 @@ def projetos(cod, nome):
     return {"c": dict(c), "l": l}
 
 def discursos(cod):
-    tipos = Counter(); anos = Counter(); kw = Counter(); n = 0
+    tipos = Counter(); anos = Counter(); kw = Counter(); n = 0; ult = []
     for ano in range(2023, HOJE.year + 1):
         fim = min(datetime.date(ano, 12, 31), HOJE)
         j = get(f"https://legis.senado.leg.br/dadosabertos/senador/{cod}/discursos.json?dataInicio={ano}0101&dataFim={fim:%Y%m%d}") or {}
@@ -54,11 +54,16 @@ def discursos(cod):
         for p in P:
             if (p.get("SiglaCasaPronunciamento") or "SF") != "SF": continue
             n += 1; anos[str(ano)] += 1; tipos[((p.get("TipoUsoPalavra") or {}).get("Descricao") or "Outros").strip()] += 1
+            # página oficial do pronunciamento no Senado (tem o vídeo da TV Senado e o texto)
+            cp = p.get("CodigoPronunciamento")
+            url = f"https://www25.senado.leg.br/web/atividade/pronunciamentos/-/p/pronunciamento/{cp}" if cp else (p.get("UrlTexto") or "")
+            ult.append([(p.get("DataPronunciamento") or "")[:10], ((p.get("TipoUsoPalavra") or {}).get("Descricao") or "").strip(), (p.get("TextoResumo") or "").strip()[:220], url])
             for t in re.split(r"[,.\n]", p.get("Indexacao") or ""):
                 t = t.strip()
                 if 3 < len(t) < 40 and norm(t) not in GENERICO and not re.search(r"PROJETO|PROPOSTA DE EMENDA|MEDIDA PROVISORIA|\(", norm(t)): kw[t.title()] += 1
         time.sleep(0.3)
-    return {"n": n, "ano": dict(anos), "tipos": dict(tipos.most_common()), "kw": [[k, v] for k, v in kw.most_common(12)]}
+    ult.sort(key=lambda u: u[0], reverse=True)
+    return {"n": n, "ano": dict(anos), "tipos": dict(tipos.most_common()), "kw": [[k, v] for k, v in kw.most_common(12)], "ult": ult[:12]}
 
 def main():
     BR = json.load(open(D / "br.json")); por_uf = defaultdict(dict); erros = 0

@@ -155,9 +155,12 @@ def norm_num(v, ddd_padrao):
 
 
 def valores(x):
+    """Os números escritos num campo (texto, HTML, lista ou {"data": "<p>3350-4711 (4712 a 4716)</p>"}), um por item."""
     if isinstance(x, (list, tuple)): return [v for y in x for v in valores(y)]
-    if isinstance(x, dict): return [v for y in x.values() for v in valores(y)]
-    return [x] if x not in (None, "", False) else []
+    if isinstance(x, dict): return valores(x.get("data") if "data" in x else list(x.values()))
+    if x in (None, "", False): return []
+    t = re.sub(r"\([^)]*\ba\b[^)]*\)", " ", re.sub(r"<[^>]+>", " ", html.unescape(str(x))))   # tira "(4712 a 4716)" (ramais)
+    return re.findall(r"(?:\+?55\s*)?(?:\(?\d{2}\)?\s*)?9?\s?\d{4}[\s.-]?\d{4}", t)
 
 
 def cmc():
@@ -186,6 +189,12 @@ def cmc():
 
 
 def main():
+    marca = RAIZ / "_contatos.txt"
+    if os.environ.get("FORCA") != "1" and not os.environ.get("PADROES_IN") and marca.exists():
+        try:
+            dias = (time.time() - time.mktime(time.strptime(marca.read_text().strip(), "%Y-%m-%d"))) / 86400
+            if dias < 7: print(f"Contatos coletados há {int(dias)} dia(s): fica para depois."); return
+        except Exception: pass
     velho = (json.load(open(SAIDA)).get("p") or {}) if SAIDA.exists() else {}
     novo = {}
     so = (re.search(r"so=(\w+)", os.environ.get("PADROES_IN", "")) or [None, ""])[1]
@@ -203,6 +212,7 @@ def main():
     print(f"Total: {len(novo)} políticos com contato · WhatsApp {w} · telefone {t} · e-mail {e}")
     if os.environ.get("SO_TESTE") == "1": return
     json.dump({"gerado": time.strftime("%Y-%m-%d"), "p": novo}, open(SAIDA, "w"), ensure_ascii=False, separators=(",", ":"))
+    (RAIZ / "_contatos.txt").write_text(time.strftime("%Y-%m-%d"))
 
 
 if __name__ == "__main__":

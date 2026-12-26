@@ -197,6 +197,29 @@ function secVotos(X, VL, casa, el, part) {
   draw();
 }
 
+/* Cor da situação de um projeto: amarelo = aguardando/tramitando, azul = pronto para votação ou em votação,
+   verde = aprovado (lei, sanção ou aprovado numa das Casas), vermelho = rejeitado/vetado, cinza = arquivado ou retirado. */
+function corSit(t) {
+  const x = norm(t || "").toLowerCase();
+  if (!x) return "";
+  if (/rejeitad|vetada$|^vetad|impugnad/.test(x)) return "vm";
+  if (/arquivad|retirad|devolvid|nova proposicao|reautuad|prejudic/.test(x)) return "cz";
+  if (/norma juridica|^aprovad|sancao|autografos|redacao final|apreciacao pelo senado|envio ao senado|remetida a camara|decisao terminativa/.test(x) && !/parecer/.test(x)) return "vd";
+  if (/pauta|deliberac|ordem do dia|vista|em votac/.test(x)) return "az";
+  return "am";
+}
+const SIT_NOME = { am: "Aguardando / em análise", az: "Pronto para votação ou em votação", vd: "Aprovado", vm: "Rejeitado ou vetado", cz: "Arquivado, retirado ou prejudicado" };
+const sitPill = (t, cor) => { const c = cor || corSit(t); return c ? `<span class="sitp ${c}" title="${SIT_NOME[c]}"><i></i>${esc(t)}</span>` : ""; };
+const SIT_CSS = `<style>.sitp{display:inline-flex;align-items:center;gap:7px;justify-self:start;max-width:100%;padding:4px 11px;border-radius:999px;font-size:.8rem;font-weight:600;line-height:1.3;border:1px solid transparent;text-transform:none;letter-spacing:0}
+.sitp i{flex:none;width:9px;height:9px;border-radius:50%}
+.sitp.am{background:rgba(242,183,5,.16);border-color:rgba(242,183,5,.55)}.sitp.am i{background:#E0A800}
+.sitp.az{background:rgba(37,99,235,.14);border-color:rgba(37,99,235,.5)}.sitp.az i{background:#2563EB}
+.sitp.vd{background:rgba(22,163,74,.14);border-color:rgba(22,163,74,.5)}.sitp.vd i{background:#16A34A}
+.sitp.vm{background:rgba(220,38,38,.13);border-color:rgba(220,38,38,.5)}.sitp.vm i{background:#DC2626}
+.sitp.cz{background:rgba(120,120,130,.13);border-color:rgba(120,120,130,.45)}.sitp.cz i{background:#8A8A94}
+.sitleg{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 2px}.sitleg .sitp{font-size:.74rem;padding:3px 9px}</style>`;
+const sitLegenda = () => `<div class="sitleg">${["am", "az", "vd", "vm", "cz"].map((c) => `<span class="sitp ${c}"><i></i>${SIT_NOME[c]}</span>`).join("")}</div>`;
+
 function secProjetos(X, casa, el) {
   const c = (X.au && X.au.c) || {}; const L = (X.au && X.au.l) || [];
   const tipos = Object.entries(c).sort((a, b) => b[1] - a[1]);
@@ -207,14 +230,14 @@ function secProjetos(X, casa, el) {
   el.innerHTML = `${kvHTML(top.map(([t, n]) => [NOMES[t] || t, mil(n), t]))}
     <div class="sel">${temas.length ? `<select id="pt" aria-label="Tema"><option value="">Todos os temas</option>${temas.map((t) => `<option>${esc(t)}</option>`).join("")}</select>` : ""}
      <label class="ck" style="display:flex;gap:6px;align-items:center;font-size:.9rem"><input type="checkbox" id="p1"> Só como autor principal</label>
-     <input id="pq" type="search" placeholder="Buscar na ementa" aria-label="Buscar"></div><div class="lst" id="pl"></div>`;
+     <input id="pq" type="search" placeholder="Buscar na ementa" aria-label="Buscar"></div>${sitLegenda()}<div class="lst" id="pl"></div>${SIT_CSS}`;
   let lim = 20;
   const draw = () => {
     const t = $("#pt") ? $("#pt").value : "", q = norm($("#pq").value), only = $("#p1").checked;
     const f = L.filter((p) => casa === "C" ? (!t || (p[8] || []).includes(t)) && (!only || p[7]) && (!q || norm(p[5]).includes(q)) : (!only || /^Senador/.test(p[5] || "")) && (!q || norm(p[1]).includes(q)));
     $("#pl").innerHTML = `<p class="muted small" style="margin:0">${mil(f.length)} propostas (PL, PLP, PEC, PDL)</p>` + f.slice(0, lim).map((p) => casa === "C"
-      ? `<div class="it"><div class="hd"><a class="cd" href="https://www.camara.leg.br/propostas-legislativas/${p[0]}" target="_blank" rel="noopener">${p[1]} ${p[2]}/${p[3]}</a><span class="small muted">${new Date(p[4] + "T12:00").toLocaleDateString("pt-BR")}${p[7] ? " · autor principal" : " · coautor"}</span></div><div>${esc(p[5])}</div><div class="small muted">${esc(p[6])}</div>${(p[8] || []).length ? `<div class="chips">${p[8].map((x) => `<span class="chip">${esc(x)}</span>`).join("")}</div>` : ""}</div>`
-      : `<div class="it"><div class="hd"><span class="cd">${esc(p[0])}</span><span class="small muted">${p[2] ? new Date(p[2] + "T12:00").toLocaleDateString("pt-BR") : ""}</span></div><div>${esc(p[1])}</div><div class="small muted">${esc(p[3])}${p[4] === "Sim" ? " · tramitando" : ""}</div></div>`).join("") + (f.length > lim ? `<button class="btn o more" id="pm">Ver mais</button>` : "");
+      ? `<div class="it"><div class="hd"><a class="cd" href="https://www.camara.leg.br/propostas-legislativas/${p[0]}" target="_blank" rel="noopener">${p[1]} ${p[2]}/${p[3]}</a><span class="small muted">${new Date(p[4] + "T12:00").toLocaleDateString("pt-BR")}${p[7] ? " · autor principal" : " · coautor"}</span></div><div>${esc(p[5])}</div>${p[6] ? sitPill(p[6]) : ""}${(p[8] || []).length ? `<div class="chips">${p[8].map((x) => `<span class="chip">${esc(x)}</span>`).join("")}</div>` : ""}</div>`
+      : `<div class="it"><div class="hd"><span class="cd">${esc(p[0])}</span><span class="small muted">${p[2] ? new Date(p[2] + "T12:00").toLocaleDateString("pt-BR") : ""}</span></div><div>${esc(p[1])}</div>${p[3] ? sitPill(p[3][0] + p[3].slice(1).toLowerCase()) : ""}</div>`).join("") + (f.length > lim ? `<button class="btn o more" id="pm">Ver mais</button>` : "");
     const m = $("#pm"); if (m) m.onclick = () => { lim += 30; draw(); };
   };
   ["#pt", "#pq", "#p1"].forEach((s) => { const e = $(s); if (e) e.oninput = e.onchange = () => { lim = 20; draw(); }; });
@@ -227,7 +250,10 @@ function secDisc(X) {
   return `${kvHTML([["Discursos", mil(d.n), "desde fevereiro de 2023"], ...Object.entries(d.tipos).slice(0, 2).map(([t, n]) => [esc(t || "Outros"), mil(n), ""])])}
    <div class="bars" style="height:130px">${anos.map(([a, n]) => `<div><b>${n}</b><i style="height:${Math.max(3, (n / mx) * 90)}px"></i><small>${a}</small></div>`).join("")}</div>
    ${d.kw.length ? `<h3>Assuntos mais citados</h3><div class="kw">${d.kw.map(([k, n]) => `<span class="chip">${esc(k)} · ${n}</span>`).join("")}</div>` : ""}
-   <h3>Últimos discursos</h3><div class="lst">${d.ult.map((u) => `<div class="it"><span class="cd">${new Date(u[0] + "T12:00").toLocaleDateString("pt-BR")} · ${esc(u[1])}</span><div>${esc(u[2] || "Sem resumo oficial.")}</div></div>`).join("")}</div>`;
+   ${(d.ult || []).length ? `<h3>Últimos discursos</h3><div class="lst">${d.ult.map((u) => { const sen = /senado\.leg\.br/.test(u[3] || ""); const lk = u[3] ? `<a class="btn o dvid" href="${esc(u[3])}" target="_blank" rel="noopener">${u[4] === "v" ? "▶ Assistir ao discurso" : sen ? "▶ Assistir no Senado" : "Ler o discurso"}</a>` : "";
+      return `<div class="it"><span class="cd">${u[0] ? new Date(u[0] + "T12:00").toLocaleDateString("pt-BR") : ""} · ${esc(u[1])}</span><div>${esc(u[2] || "Sem resumo oficial.")}</div>${lk}</div>`; }).join("")}</div>
+   <p class="small muted" style="margin:6px 0 0">O vídeo abre no site oficial da ${d.ult.some((u) => /senado\.leg\.br/.test(u[3] || "")) ? "TV Senado" : "Câmara dos Deputados"}.</p>` : ""}
+   <style>.dvid{justify-self:start;padding:7px 14px;font-size:.85rem;margin-top:6px;text-decoration:none}</style>`;
 }
 
 function secPat(list) {
@@ -369,10 +395,13 @@ async function cracha(parts) {
   const atual = new Date(BR.gerado + "T12:00").toLocaleDateString("pt-BR");
   M.innerHTML = `<section class="card glass"><a class="muted small" href="${voltar}">← Voltar</a>
     <div class="hero">${av(o.nome, o.foto, "lg")}<div style="display:grid;gap:6px"><span class="kick">${esc(o.cargo)}</span><h1>${esc(o.nome)}</h1><div class="chips"><span class="chip">${esc(o.part)}</span><span class="chip">${esc(o.uf)}</span>${chips.join("")}</div></div></div>${redesHTML(o.redes)}
-    <div class="btns">${o.link ? `<a class="btn o" href="${o.link}" target="_blank" rel="noopener">${o.linkN}</a>` : ""}<a class="btn o" href="https://wa.me/?text=${share}" target="_blank" rel="noopener">WhatsApp</a>${o.plano ? `<a class="btn o" href="${o.plano}" target="_blank" rel="noopener">Plano de governo (TSE)</a>` : ""}<button class="btn o" id="acf" type="button">☆ Acompanhar</button>${casa ? '<button class="btn o" id="cmpf" type="button">+ Comparar</button>' : ""}<button class="btn o" id="rep">Reportar erro</button></div></section>
+    <div id="ctt"></div>
+    <div class="btns">${o.link ? `<a class="btn o" href="${o.link}" target="_blank" rel="noopener">${o.linkN}</a>` : ""}<a class="btn o" id="shr" href="https://wa.me/?text=${share}" target="_blank" rel="noopener">↗ Compartilhar</a>${o.plano ? `<a class="btn o" href="${o.plano}" target="_blank" rel="noopener">Plano de governo (TSE)</a>` : ""}<button class="btn o" id="acf" type="button">☆ Acompanhar</button>${casa ? '<button class="btn o" id="cmpf" type="button">+ Comparar</button>' : ""}<button class="btn o" id="rep">Reportar erro</button></div></section>
    <div id="dres"></div>
    <section class="card glass" style="padding:8px"><div class="tabs2" role="tablist">${tabs.map(([k, l], i) => `<button role="tab" data-k="${k}" aria-selected="${i === 0}">${l}</button>`).join("")}</div></section>
    <section class="card glass" id="tb"></section>`;
+  $("#shr").onclick = (ev) => { if (navigator.share) { ev.preventDefault(); navigator.share({ title: o.nome + " no Fiscaliza Brasil", url: location.origin + "/p/" + parts.map(encodeURIComponent).join("/") }).catch(() => {}); } };
+  contatoOficial(parts.join("/"), o.nome);
   $("#rep").onclick = () => reportar(o.nome + " · " + o.cargo);
   $("#rep").insertAdjacentHTML("afterend", '<button class="btn o" id="dresb" type="button">Direito de resposta</button>');
   $("#dresb").onclick = () => direitoResposta(parts.join("/"), o.nome + " · " + o.cargo);
@@ -587,10 +616,10 @@ function secEstProj(o) {
    ${e.leis && e.leis.length ? (() => { const h = e.leis.filter((l) => l[3]), c = e.leis.filter((l) => !l[3]); const li = (L) => L.map((l) => `<div class="it"><div class="hd"><span class="cd">Lei ${esc(l[0])}/${esc(l[1])}${l[5] ? " · " + new Date(l[5] + "T12:00").toLocaleDateString("pt-BR") : ""}</span>${l[4] ? "" : '<span class="vt n0">Coautoria</span>'}</div><div>${esc(l[2])}</div></div>`).join("");
       return `<h3>Leis aprovadas <span class="muted small">(${mil(e.leis.length)} desde 2023)</span></h3><div class="kv"><div><div class="l">Leis de conteúdo</div><div class="v">${mil(c.length)}</div><div class="s">criam ou mudam regras</div></div><div><div class="l">Homenagens</div><div class="v">${mil(h.length)}</div><div class="s">utilidade pública, nomes, datas e títulos</div></div></div>
         ${c.length ? `<div class="lst">${li(c.slice(0, 30))}</div>` : ""}${h.length ? `<details style="margin-top:8px"><summary class="small">Ver as ${mil(h.length)} homenagens</summary><div class="lst">${li(h)}</div></details>` : ""}`; })() : ""}
-   ${e.props.length ? (() => { const h = e.props.filter((p) => HOMEN.test(p[1])), c = e.props.filter((p) => !HOMEN.test(p[1])); const it = (L) => L.map((p) => `<div class="it"><div class="hd"><span class="cd">${esc(p[0])} · ${p[2] ? new Date(p[2] + "T12:00").toLocaleDateString("pt-BR") : ""}</span>${p[3] ? '<span class="vt n0">Em tramitação</span>' : ""}${p[4] === 0 ? '<span class="vt n0">Coautoria</span>' : ""}</div><div>${esc(p[1])}</div></div>`).join("");
+   ${e.props.length ? (() => { const h = e.props.filter((p) => HOMEN.test(p[1])), c = e.props.filter((p) => !HOMEN.test(p[1])); const it = (L) => L.map((p) => `<div class="it"><div class="hd"><span class="cd">${esc(p[0])} · ${p[2] ? new Date(p[2] + "T12:00").toLocaleDateString("pt-BR") : ""}</span>${p[3] ? sitPill("Em tramitação", "am") : ""}${p[4] === 0 ? '<span class="vt n0">Coautoria</span>' : ""}</div><div>${esc(p[1])}</div></div>`).join("");
       return `<h3>Projetos apresentados (mais recentes)</h3>${h.length ? `<p class="small muted" style="margin:0">${mil(c.length)} de conteúdo e ${mil(h.length)} de homenagem (utilidade pública, nomes de ruas e prédios, datas comemorativas e títulos), separados pela ementa.</p>` : ""}<div class="lst">${it(c)}</div>${h.length ? `<details style="margin-top:8px"><summary class="small">Ver os ${mil(h.length)} projetos de homenagem</summary><div class="lst">${it(h)}</div></details>` : ""}`; })() : ""}
    ${e.pres && Object.keys(e.pres).length ? `<h3>Presença nas sessões do plenário</h3><div class="kv">${Object.entries(e.pres).sort((a, b) => b[0] - a[0]).map(([a, f]) => { const tot = Object.values(f).reduce((x, y) => x + y, 0), pr = f["Presente"] || 0; return `<div><div class="l">${esc(a)}</div><div class="v">${tot ? Math.round((pr / tot) * 100) : 0}%</div><div class="s">${mil(pr)} de ${mil(tot)} registros</div></div>`; }).join("")}</div>` : ""}
-   ${I.obs ? `<div class="note">${esc(I.obs)}</div>` : ""}${e.parcial ? '<div class="note">Lista parcial: ${I.casa ? "este vereador" : "este deputado"} tem muitas proposições e mostramos as mais recentes.</div>' : ""}
+   ${SIT_CSS}${I.obs ? `<div class="note">${esc(I.obs)}</div>` : ""}${e.parcial ? '<div class="note">Lista parcial: ${I.casa ? "este vereador" : "este deputado"} tem muitas proposições e mostramos as mais recentes.</div>' : ""}
    <p class="src">Fonte: <a href="${esc(e.sapl)}" target="_blank" rel="noopener">${esc(I.fonte)}</a>. Inclui autoria e coautoria. Atualizado em ${new Date(I.gerado + "T12:00").toLocaleDateString("pt-BR")}.</p>`;
 }
 function secEstVot(o) {
@@ -599,4 +628,22 @@ function secEstVot(o) {
    <div class="chips">${[["S", "Sim"], ["N", "Não"], ["A", "Abstenção"], ["O", "Obstrução"]].filter(([k]) => v[k]).map(([k, n]) => `<span class="chip">${n} ${mil(v[k])}</span>`).join("")}<span class="chip">Total ${mil(t)}</span></div>
    ${e.vlist.length ? `<div class="lst">${e.vlist.map((x) => `<div class="it"><div class="hd"><span class="cd">${esc(x[0] || "Votação")} · ${x[3] ? new Date(x[3] + "T12:00").toLocaleDateString("pt-BR") : ""}</span><span class="vt ${x[2] === "S" ? "ok" : x[2] === "N" ? "no" : "n0"}">${x[2] === "S" ? "Sim" : x[2] === "N" ? "Não" : x[2] === "A" ? "Abstenção" : esc(x[2])}</span></div><div>${esc(x[1])}</div>${x[4] != null ? `<div class="small muted">Sim ${x[4]} × Não ${x[5]}</div>` : ""}</div>`).join("")}</div>` : '<p class="muted">Nenhum voto nominal registrado desde 2023.</p>'}
    <p class="src">Votos nominais registrados ${I.casa ? "pela " + I.casa : "pela Assembleia"} no SAPL. Fonte: <a href="${esc(e.sapl)}" target="_blank" rel="noopener">${esc(I.fonte)}</a>.</p>`;
+}
+
+/* Contato oficial do gabinete (telefone, WhatsApp e e-mail publicados pela própria Casa): data/contatos.json, gerado por coleta/contatos.py */
+let CONTATOS = null;
+async function contatoOficial(chave, nome) {
+  try {
+    if (!CONTATOS) CONTATOS = await getJSON("data/contatos.json");
+    const c = (CONTATOS.p || {})[chave]; const el = $("#ctt"); if (!c || !el) return;
+    const fmt = (n) => { const d = n.slice(2); return `(${d.slice(0, 2)}) ${d.length === 11 ? d.slice(2, 7) + "-" + d.slice(7) : d.slice(2, 6) + "-" + d.slice(6)}`; };
+    const msg = encodeURIComponent("Olá! Vi o mandato de " + nome + " no Fiscaliza Brasil (fiscalizaja.com.br) e gostaria de falar com o gabinete.");
+    const b = [];
+    (c.w || []).slice(0, 1).forEach((n) => b.push(`<a class="btn zap" href="https://wa.me/${n}?text=${msg}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>WhatsApp do gabinete</a>`));
+    (c.t || []).slice(0, 1).forEach((n) => b.push(`<a class="btn o" href="tel:+${n}">☎ Ligar ${fmt(n)}</a>`));
+    if (c.e) b.push(`<a class="btn o" href="mailto:${esc(c.e)}">✉ E-mail do gabinete</a>`);
+    el.innerHTML = `<div class="ctt"><span class="kick" style="margin:0">Falar com o gabinete</span><div class="btns" style="margin:0">${b.join("")}</div>
+      <small class="muted">Contato divulgado pela <a href="${esc(c.u)}" target="_blank" rel="noopener">${esc(c.f)}</a>${c.w && c.w.length ? ` · WhatsApp ${fmt(c.w[0])}` : ""}.</small></div>
+      <style>.ctt{display:grid;gap:8px;margin-top:14px;padding:14px;border-radius:18px;border:1px solid rgba(37,211,102,.35);background:rgba(37,211,102,.07)}.btn.zap{display:inline-flex;align-items:center;gap:8px;background:#1FA855;color:#fff;border-color:#1FA855}.btn.zap:hover{background:#178a45}</style>`;
+  } catch (e) {}
 }

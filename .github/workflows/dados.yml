@@ -40,11 +40,17 @@ jobs:
         timeout-minutes: 40
         run: python coleta/senado_perfil.py 2>&1 | tail -6 | tee -a /tmp/federal.log
 
+      - name: Câmara · discursos de cada deputado com o link do vídeo oficial (1 vez por semana)
+        id: cdisc
+        continue-on-error: true
+        timeout-minutes: 50
+        run: python coleta/camara_discursos.py 2>&1 | tail -6 | tee -a /tmp/federal.log
+
       - name: Salva o progresso (Câmara e Senado)
         if: always()
         run: |
           git config user.name "Fiscaliza Brasil (robô)"; git config user.email "robo@fiscalizaja.com.br"
-          git add site/data/br.json site/data/camara_votacoes.json site/data/senado_votacoes.json site/data/c site/data/s 2>/dev/null || true
+          git add site/data/br.json site/data/camara_votacoes.json site/data/senado_votacoes.json site/data/c site/data/s site/data/_disc_camara.txt 2>/dev/null || true
           git diff --cached --quiet || (git commit -m "Câmara e Senado: votações, projetos e cota $(date -u +%F)" && for i in 1 2 3; do git pull --rebase --autostash -X theirs origin main && git push && break; git rebase --abort 2>/dev/null; sleep 7; done)
 
       - name: Câmara · orientação dos partidos e partido no dia de cada votação
@@ -236,6 +242,12 @@ jobs:
           python tools/busca.py 2>&1 | tail -1 | tee -a /tmp/calc.log
           python tools/sitemap.py 2>&1 | tail -1 | tee -a /tmp/calc.log
           python tools/pautas.py 2>&1 | tail -1 | tee -a /tmp/calc.log
+
+      - name: Contatos oficiais dos gabinetes (1 vez por semana)
+        id: contatos
+        continue-on-error: true
+        timeout-minutes: 30
+        run: python coleta/contatos.py 2>&1 | tail -8
 
       - name: Relatório da coleta
         if: always()

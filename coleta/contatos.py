@@ -17,7 +17,7 @@ import saida_br
 RAIZ = Path(__file__).resolve().parents[1] / "site" / "data"
 SAIDA = RAIZ / "contatos.json"
 UA = {"user-agent": "Mozilla/5.0 (FiscalizaBrasil/1.0; +https://fiscalizaja.com.br)"}
-DEBUG = os.environ.get("DEBUG_CONTATOS") == "1" or os.environ.get("PADROES_IN") == "debug"
+DEBUG = os.environ.get("DEBUG_CONTATOS") == "1" or "debug" in os.environ.get("PADROES_IN", "")
 EMAIL = re.compile(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+")
 GENERICO = re.compile(r"^(ouvidoria|contato|contatos|faleconosco|fale|imprensa|comunicacao|ascom|protocolo|presidencia|sic|esic|transparencia|webmaster|suporte|ti|informatica|noreply|no-reply|gabinete\.presidencia)@", re.I)
 FONE = re.compile(r"(?:\+?55[\s.-]*)?(?:\(?\s*(\d{2})\s*\)?[\s.-]*)?(9?\s?\d{4})[\s.-]?(\d{4})(?!\d)")
@@ -143,35 +143,54 @@ def contagem_comum(por_pagina):
     return {n for n, k in cnt.items() if k >= lim}
 
 
+def norm_num(v, ddd_padrao):
+    """Um número escrito de qualquer jeito ("(41) 9 8736-2822", "41987362822", "3350-4711") vira 55 + DDD + número, ou None."""
+    d = re.sub(r"\D", "", str(v or ""))
+    if d.startswith("55") and len(d) in (12, 13): d = d[2:]
+    if d.startswith("0"): d = d.lstrip("0")
+    if len(d) in (8, 9): d = ddd_padrao + d
+    if len(d) == 10 and d[2] in "6789": d = d[:2] + "9" + d[2:]   # celular escrito sem o 9 da frente
+    if len(d) not in (10, 11) or d[0] == "0" or d[2] in "01" or (len(d) == 11 and d[2] != "9"): return None
+    return "55" + d
+
+
+def valores(x):
+    if isinstance(x, (list, tuple)): return [v for y in x for v in valores(y)]
+    if isinstance(x, dict): return [v for y in x.values() for v in valores(y)]
+    return [x] if x not in (None, "", False) else []
+
+
 def cmc():
     out = {}
     t = saida_br.get("https://www.cmc.pr.gov.br/vereadores/conheca-os-vereadores", headers={**UA, "accept": "text/html"}, timeout=90).text
     X = json.load(open(RAIZ / "cam" / "75353.json"))["dep"]
     chave = {v.get("sapl", "").rstrip("/").split("/")[-1]: k for k, v in X.items()}
-    J = {}
+    n = 0
     for sl in dict.fromkeys(re.findall(r'/vereadores/([a-z0-9-]+)"', t)):
         if sl not in chave: continue
         time.sleep(0.4)
         r = saida_br.get(f"https://www.cmc.pr.gov.br/++api++/vereadores/{sl}", headers={**UA, "accept": "application/json"}, timeout=90)
         j = r.json() if r is not None and r.ok else {}
         if not j or j.get("ex_vereador"): continue
-        J[sl] = j
-    txt = {sl: json.dumps(j, ensure_ascii=False).replace("\\n", " ").replace('\\"', '"') for sl, j in J.items()}
-    comuns = contagem_comum({sl: [n for n, _ in acha_fones(x, "41")] for sl, x in txt.items()})
-    for i, (sl, x) in enumerate(txt.items()):
-        fones = [(n, z) for n, z in acha_fones(x, "41") if n not in comuns]
-        ems = [e for e in dict.fromkeys(EMAIL.findall(x)) if "cmc.pr.gov.br" in e]
-        if DEBUG and i < 3: print("cmc exemplo:", sl, fones[:4], len(ems), [k for k in J[sl] if re.search(r"tel|fone|whats|contato", k, re.I)])
-        c = junta(fones, ems, "Câmara Municipal de Curitiba", f"https://www.cmc.pr.gov.br/vereadores/{sl}")
+        # campos próprios da página do vereador: "whatsapp", "telefone_principal" e "telefones"
+        zap = [norm_num(v, "41") for v in valores(j.get("whatsapp"))]
+        tel = [norm_num(v, "41") for v in valores(j.get("telefone_principal")) + valores(j.get("telefones"))]
+        fones = [(x, True) for x in zap if x] + [(x, False) for x in tel if x]
+        em = j.get("email_contato") or ""
+        ems = [em] if isinstance(em, str) and EMAIL.fullmatch(em.strip()) else [e for e in dict.fromkeys(EMAIL.findall(json.dumps(j, ensure_ascii=False))) if "cmc.pr.gov.br" in e]
+        if DEBUG and n < 4: print("cmc exemplo:", sl, "whatsapp=", json.dumps(j.get("whatsapp"), ensure_ascii=False)[:80], "tel=", json.dumps(j.get("telefones"), ensure_ascii=False)[:120], "->", fones[:3]); n += 1
+        c = junta(fones, [e.strip() for e in ems], "Câmara Municipal de Curitiba", f"https://www.cmc.pr.gov.br/vereadores/{sl}")
         if c: out[f"m/PR/75353/{chave[sl]}"] = c
-    print("CMC:", len(out), "de", len(J), "· números comuns ignorados:", len(comuns))
+    print("CMC:", len(out), "vereadores com contato ·", sum(1 for v in out.values() if v.get("w")), "com WhatsApp")
     return out
 
 
 def main():
     velho = (json.load(open(SAIDA)).get("p") or {}) if SAIDA.exists() else {}
     novo = {}
+    so = (re.search(r"so=(\w+)", os.environ.get("PADROES_IN", "")) or [None, ""])[1]
     for nome, f in (("camara", camara), ("senado", senado), ("alep", alep), ("cmc", cmc)):
+        if so and nome != so: continue
         try:
             r = f()
             if not r: raise RuntimeError("nenhum contato")

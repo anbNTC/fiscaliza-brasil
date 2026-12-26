@@ -13,6 +13,7 @@ D = Path(__file__).resolve().parents[1] / "site" / "data"
 MARCA = D / "_disc_camara.txt"
 H = {"user-agent": "Mozilla/5.0 (FiscalizaBrasil/1.0; +https://fiscalizaja.com.br)", "accept": "application/json"}
 S = requests.Session(); S.headers.update(H)
+S.mount("https://", requests.adapters.HTTPAdapter(pool_connections=8, pool_maxsize=8))
 API = "https://dadosabertos.camara.leg.br/api/v2"
 GENERICO = {"discurso", "comentário", "defesa", "registro", "crítica", "câmara dos deputados", "brasil", "governo federal", "projeto de lei", "votação",
             "aprovação", "orientação de bancada", "encaminhamento de votação", "deputado", "sessão", "plenário", "requerimento", "importância", "apoio",
@@ -64,13 +65,16 @@ def main():
             if dias < 6: print(f"Discursos da Câmara coletados há {dias} dia(s): fica para depois."); return
         except Exception: pass
     BR = json.load(open(D / "br.json")); por_uf = defaultdict(dict); erros = 0; com_video = 0
-    for i, d in enumerate(BR["dep"]):
-        idd, uf = str(d[0]), d[3]
-        try:
-            x = discursos(idd); por_uf[uf][idd] = x; com_video += any(u[4] in ("v", "s") for u in x["ult"])
-        except Exception as e: print(d[1], repr(e)[:120]); erros += 1
-        time.sleep(0.2)
-        if i % 100 == 99: print(i + 1, "deputados", flush=True)
+    from concurrent.futures import ThreadPoolExecutor
+    def um(d):
+        try: return d, discursos(str(d[0])), None
+        except Exception as e: return d, None, e
+    # 4 deputados ao mesmo tempo (a API da Câmara aguenta; cada um ainda espera entre as páginas)
+    with ThreadPoolExecutor(4) as ex:
+        for i, (d, x, e) in enumerate(ex.map(um, BR["dep"])):
+            if x is None: print(d[1], repr(e)[:120]); erros += 1; continue
+            por_uf[d[3]][str(d[0])] = x; com_video += any(u[4] in ("v", "s") for u in x["ult"])
+            if i % 100 == 99: print(i + 1, "deputados", flush=True)
     n = 0
     for uf, novos in por_uf.items():
         p = D / "c" / f"{uf}.json"

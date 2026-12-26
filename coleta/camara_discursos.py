@@ -1,7 +1,7 @@
 """Câmara dos Deputados · discursos de cada deputado em exercício desde fevereiro de 2023, com o link oficial do vídeo.
 Fonte: dadosabertos.camara.leg.br/api/v2/deputados/{id}/discursos (campos urlVideo, urlAudio, urlTexto, sumario, keywords).
 Grava em c/{UF}.json o campo "disc": {"n", "ano": {ano: n}, "tipos": {tipo: n}, "kw": [[assunto, n]],
-  "ult": [[data, tipo, resumo, link do vídeo ou do texto, "v" se o link é vídeo]]}.
+  "ult": [[data, tipo, resumo, link, "v" vídeo do discurso / "s" vídeo da sessão / "" texto, link do texto, hora]]}.
 É pesado (centenas de páginas): roda de novo só quando a última coleta tem 6 dias ou mais (ou com FORCA=1).
 Se a Câmara falhar para um deputado, o "disc" antigo dele fica."""
 import os, json, re, time, datetime
@@ -45,8 +45,13 @@ def discursos(idd):
                 t = t.strip()
                 if 3 < len(t) < 40 and t.lower() not in GENERICO: kw[t[:1].upper() + t[1:].lower()] += 1
             if len(ult) < 12:
+                # vídeo: o do discurso, se a Câmara mandar; senão a página oficial da sessão (evento), que tem o vídeo completo
                 v = (x.get("urlVideo") or "").strip(); tx = (x.get("urlTexto") or "").strip()
-                ult.append([data, tipo, " ".join((x.get("sumario") or "").split())[:220], v or tx, "v" if v else ""])
+                ev = re.search(r"/eventos/(\d+)", x.get("uriEvento") or ""); hora = (x.get("dataHoraInicio") or "")[11:16]
+                if v: link, tipo_l = v, "v"
+                elif ev: link, tipo_l = f"https://www.camara.leg.br/evento-legislativo/{ev.group(1)}", "s"
+                else: link, tipo_l = tx, ""
+                ult.append([data, tipo, " ".join((x.get("sumario") or "").split())[:220], link, tipo_l, tx if link != tx else "", hora])
         if len(L) < 100 or pag >= 30: break
         pag += 1; time.sleep(0.25)
     return {"n": n, "ano": dict(sorted(anos.items())), "tipos": dict(tipos.most_common()), "kw": [[k, v] for k, v in kw.most_common(12)], "ult": ult}
@@ -62,7 +67,7 @@ def main():
     for i, d in enumerate(BR["dep"]):
         idd, uf = str(d[0]), d[3]
         try:
-            x = discursos(idd); por_uf[uf][idd] = x; com_video += any(u[4] for u in x["ult"])
+            x = discursos(idd); por_uf[uf][idd] = x; com_video += any(u[4] in ("v", "s") for u in x["ult"])
         except Exception as e: print(d[1], repr(e)[:120]); erros += 1
         time.sleep(0.2)
         if i % 100 == 99: print(i + 1, "deputados", flush=True)

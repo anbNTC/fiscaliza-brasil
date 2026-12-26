@@ -252,7 +252,7 @@ function secDisc(X) {
    ${d.kw.length ? `<h3>Assuntos mais citados</h3><div class="kw">${d.kw.map(([k, n]) => `<span class="chip">${esc(k)} · ${n}</span>`).join("")}</div>` : ""}
    ${(d.ult || []).length ? `<h3>Últimos discursos</h3><div class="lst">${d.ult.map((u) => { const sen = /senado\.leg\.br/.test(u[3] || ""); const lk = (u[3] ? `<a class="btn o dvid" href="${esc(u[3])}" target="_blank" rel="noopener">${u[4] === "v" ? "▶ Assistir ao discurso" : u[4] === "s" ? "▶ Vídeo da sessão" + (u[6] ? " · fala às " + esc(u[6]) : "") : sen ? "▶ Assistir no Senado" : "Ler o discurso"}</a>` : "") + (u[5] ? `<a class="small" href="${esc(u[5])}" target="_blank" rel="noopener" style="justify-self:start">Ler o discurso</a>` : "");
       return `<div class="it"><span class="cd">${u[0] ? new Date(u[0] + "T12:00").toLocaleDateString("pt-BR") : ""} · ${esc(u[1])}</span><div>${esc(u[2] || "Sem resumo oficial.")}</div>${lk}</div>`; }).join("")}</div>
-   <p class="small muted" style="margin:6px 0 0">${d.ult.some((u) => /senado\.leg\.br/.test(u[3] || "")) ? "O vídeo abre no site oficial do Senado, na página do pronunciamento." : "O vídeo abre na página oficial da sessão na Câmara dos Deputados. A Câmara publica o vídeo da sessão inteira: use o horário da fala para achar o discurso."}</p>` : ""}
+   <p class="small muted" style="margin:6px 0 0">${d.ult.some((u) => /senado\.leg\.br/.test(u[3] || "")) ? "O vídeo abre no site oficial do Senado, na página do pronunciamento." : "O vídeo é o da sessão inteira do Plenário, no canal oficial da Câmara dos Deputados. Use o horário da fala para achar o discurso no vídeo."}</p>` : ""}
    <style>.dvid{justify-self:start;padding:7px 14px;font-size:.85rem;margin-top:6px;text-decoration:none}</style>`;
 }
 

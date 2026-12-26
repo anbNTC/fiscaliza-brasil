@@ -58,6 +58,40 @@ def discursos(idd):
     return {"n": n, "ano": dict(sorted(anos.items())), "tipos": dict(tipos.most_common()), "kw": [[k, v] for k, v in kw.most_common(12)], "ult": ult}
 
 
+def sessoes_plenario(datas):
+    """Sessões do Plenário (órgão 180) nos meses dos discursos: {data: [(hora início, link do vídeo, página do evento)]}.
+    O link do vídeo é o "urlRegistro" do evento (YouTube oficial da Câmara), quando a Câmara informa."""
+    meses = sorted({d[:7] for d in datas if d}); out = defaultdict(list)
+    for m in meses:
+        a, b = int(m[:4]), int(m[5:]); fim = (datetime.date(a + (b == 12), b % 12 + 1, 1) - datetime.timedelta(days=1)).isoformat()
+        pag = 1
+        while True:
+            try: j = get(f"{API}/eventos", {"idOrgao": 180, "dataInicio": m + "-01", "dataFim": fim, "itens": 100, "pagina": pag, "ordem": "ASC", "ordenarPor": "dataHoraInicio"}) or {}
+            except Exception as e: print("eventos", m, repr(e)[:80]); break
+            L = j.get("dados") or []
+            for ev in L:
+                ini = ev.get("dataHoraInicio") or ""
+                if not ini: continue
+                out[ini[:10]].append((ini[11:16], (ev.get("urlRegistro") or "").strip(), f"https://www.camara.leg.br/evento-legislativo/{ev.get('id')}"))
+            if len(L) < 100: break
+            pag += 1; time.sleep(0.2)
+        time.sleep(0.2)
+    for d in out: out[d].sort()
+    return out
+
+
+def liga_sessao(u, S):
+    """Põe no discurso o vídeo da sessão do Plenário em que ele foi feito (a última que começou antes da fala)."""
+    if u[4] == "v" or not u[0]: return
+    evs = S.get(u[0]) or []
+    if not evs: return
+    hora = u[6] or "23:59"
+    cand = [e for e in evs if e[0] <= hora] or evs[:1]
+    ini, yt, pg = cand[-1]
+    tx = u[5] or (u[3] if u[4] == "" else "")
+    u[3], u[4], u[5] = (yt or pg), "s", tx
+
+
 def main():
     if os.environ.get("FORCA") != "1" and MARCA.exists():
         try:
@@ -75,6 +109,12 @@ def main():
             if x is None: print(d[1], repr(e)[:120]); erros += 1; continue
             por_uf[d[3]][str(d[0])] = x; com_video += any(u[4] in ("v", "s") for u in x["ult"])
             if i % 100 == 99: print(i + 1, "deputados", flush=True)
+    S = sessoes_plenario({u[0] for v in por_uf.values() for x in v.values() for u in x["ult"]})
+    print("Sessões do Plenário encontradas:", sum(len(v) for v in S.values()), "· com vídeo no YouTube:", sum(1 for v in S.values() for e in v if e[1]))
+    for v in por_uf.values():
+        for x in v.values():
+            for u in x["ult"]: liga_sessao(u, S)
+    com_video = sum(1 for v in por_uf.values() for x in v.values() if any(u[4] in ("v", "s") for u in x["ult"]))
     n = 0
     for uf, novos in por_uf.items():
         p = D / "c" / f"{uf}.json"

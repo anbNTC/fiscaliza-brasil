@@ -3,7 +3,7 @@
 Lista de portais: coleta/elotech_portais.json [{"host", "uf", "ue" (código TSE da cidade)}]; a entidade "Câmara" é achada sozinha.
 Saída: site/data/gabm/{ue}.json {"fonte", "url", "gerado", "dep": {índice do vereador em uf/{UF}.json: [[nome, cargo, desde, remuneração]]}, "outros": nº sem vereador}
 Só servidores ativos lotados em gabinete de vereador ("GAB. VER." e parecidos)."""
-import json, re, sys, time, datetime, unicodedata
+import os, json, re, sys, time, datetime, unicodedata
 from collections import defaultdict
 from pathlib import Path
 import requests
@@ -106,7 +106,8 @@ def grava(ue, novo):
     if novo.get("_tipo") == "camara": X.update({k: v for k, v in novo.items() if k not in ("dep", "_tipo")})
     if novo.get("_tipo") == "pref": X["pref"] = {k: v for k, v in novo.items() if k not in ("dep", "_tipo")}
     dep.update(novo["dep"]); X["dep"] = dep; X["gerado"] = HOJE.isoformat()
-    json.dump(X, open(f, "w"), ensure_ascii=False, separators=(",", ":"))
+    tmp = Path(str(f) + ".tmp")   # grava num arquivo temporário e troca de uma vez: nunca fica um JSON pela metade
+    json.dump(X, open(tmp, "w"), ensure_ascii=False, separators=(",", ":")); os.replace(tmp, f)
 
 def main():
     P = json.load(open(Path(__file__).resolve().parent / "elotech_portais.json")); res = {}; UF = {}

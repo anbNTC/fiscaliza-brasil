@@ -164,7 +164,7 @@ jobs:
         id: gabp
         continue-on-error: true
         timeout-minutes: 30
-        run: python coleta/prefeituras_abertas.py 2>&1 | tail -30
+        run: python -u coleta/prefeituras_abertas.py 2>&1
 
       - name: Governadores · equipe do gabinete onde o estado publica a folha em dados abertos
         id: gabg

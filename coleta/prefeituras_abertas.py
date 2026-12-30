@@ -168,10 +168,20 @@ def uma(c):
                                + (" A Prefeitura não publica o nome dos servidores nesse arquivo, só o cargo e um código no lugar do nome." if c.get("semnome") else "")})
     return {"linhas": n, "gabinete": {k: len(v) for k, v in out.items()}, "arquivo": r.get("name"), "lotacoes_gab": gabs.most_common(12) if not out else []}
 
+LIMITE_CIDADE = 5 * 60   # segundos; um portal lento não pode segurar as outras cidades nem estourar o passo do GitHub
+
+
 def main():
+    import threading
     for c in PREF:
-        try: print(c["cidade"], uma(c), flush=True)
-        except Exception as e: print(c["cidade"], "falhou:", repr(e)[:200], flush=True)
+        res = {}
+        def roda(c=c, res=res):
+            try: res["ok"] = uma(c)
+            except Exception as e: res["erro"] = repr(e)[:200]
+        t0 = time.time(); th = threading.Thread(target=roda, daemon=True); th.start(); th.join(LIMITE_CIDADE)
+        if th.is_alive(): print(c["cidade"], f"portal não respondeu em {LIMITE_CIDADE // 60} min: fica a versão anterior", flush=True)
+        elif "erro" in res: print(c["cidade"], "falhou:", res["erro"], flush=True)
+        else: print(c["cidade"], res.get("ok"), f"({int(time.time() - t0)} s)", flush=True)
 
 if __name__ == "__main__":
     main()

@@ -1,5 +1,5 @@
 {
-"gerado": "2026-12-30",
+"gerado": "2026-12-31",
 "uf": "PR",
 "itens": [
 {
@@ -19,20 +19,20 @@
 "peso": 41.7
 },
 {
+"tipo": "emenda",
+"titulo": "Filipe Barros (PL) mandou R$ 12,1 milhões em emendas para Bela Vista Do Paraíso, cidade onde 8.669 pessoas votaram para deputado federal",
+"texto": "Valor pago desde 2023, pelo favorecido na cidade. Vale ver no Portal da Transparência para que serviu.",
+"link": "#/cidade/PR/74535",
+"fonte": "Portal da Transparência (CGU) · TSE",
+"peso": 40.1
+},
+{
 "tipo": "votacao",
 "titulo": "PL 6461/2019 na Câmara, 243 a 155: Aprovada a Emenda do Senado Federal ao Projeto de Lei nº 6.461, de 2019. Veja como votou cada deputado do PR",
 "texto": "16/12/2026. O que foi votado: Aprovada a Emenda do Senado Federal ao Projeto de Lei nº 6.461, de 2019. Sim: 243; Não: 155; Total: 398. Tema: Institui o Estatuto do Aprendiz e dá outras providências.",
 "link": "#/votacao/C/1170/PR",
 "fonte": "Câmara/Senado · Dados Abertos",
 "peso": 38.9
-},
-{
-"tipo": "emenda",
-"titulo": "Filipe Barros (PL) mandou R$ 10,4 milhões em emendas para Bela Vista Do Paraíso, cidade onde 8.669 pessoas votaram para deputado federal",
-"texto": "Valor pago desde 2023, pelo favorecido na cidade. Vale ver no Portal da Transparência para que serviu.",
-"link": "#/cidade/PR/74535",
-"fonte": "Portal da Transparência (CGU) · TSE",
-"peso": 38.4
 },
 {
 "tipo": "votacao",
@@ -59,12 +59,12 @@
 "peso": 35
 },
 {
-"tipo": "cota",
-"titulo": "Sargento Fahur (PL-PR) está entre os 10% de deputados que mais gastaram a cota parlamentar: R$ -326.330 desde 2023",
-"texto": "Gasto típico (mediana) na Câmara: R$ -1.208.640.",
+"tipo": "contra",
+"titulo": "Sargento Fahur (PL-PR) votou contra o próprio partido 1 vez nesta semana",
+"texto": "Voto diferente da maioria da bancada do partido nas votações nominais do Plenário.",
 "link": "#/p/c/204387",
-"fonte": "Câmara · Dados Abertos (cota parlamentar)",
-"peso": 35.0
+"fonte": "Câmara/Senado · Dados Abertos",
+"peso": 35
 },
 {
 "tipo": "emenda",
@@ -73,6 +73,14 @@
 "link": "#/cidade/PR/75477",
 "fonte": "Portal da Transparência (CGU) · TSE",
 "peso": 35.0
+},
+{
+"tipo": "cota",
+"titulo": "Sargento Fahur (PL-PR) está entre os 10% de deputados que mais gastaram a cota parlamentar: R$ -663.387 desde 2023",
+"texto": "Gasto típico (mediana) na Câmara: R$ -1.581.542.",
+"link": "#/p/c/204387",
+"fonte": "Câmara · Dados Abertos (cota parlamentar)",
+"peso": 34.9
 },
 {
 "tipo": "emenda",
@@ -124,17 +132,9 @@
 },
 {
 "tipo": "cota",
-"titulo": "Sandro Alex (PSD-PR) está entre os 10% de deputados que mais gastaram a cota parlamentar: R$ -250.824 desde 2023",
-"texto": "Gasto típico (mediana) na Câmara: R$ -1.208.640.",
-"link": "#/p/c/160621",
-"fonte": "Câmara · Dados Abertos (cota parlamentar)",
-"peso": 32.7
-},
-{
-"tipo": "cota",
-"titulo": "Leandre (PSD-PR) está entre os 10% de deputados que mais gastaram a cota parlamentar: R$ -248.542 desde 2023",
-"texto": "Gasto típico (mediana) na Câmara: R$ -1.208.640.",
-"link": "#/p/c/178832",
+"titulo": "Ricardo Barros (PP-PR) está entre os 10% de deputados que mais gastaram a cota parlamentar: R$ -506.167 desde 2023",
+"texto": "Gasto típico (mediana) na Câmara: R$ -1.581.542.",
+"link": "#/p/c/73788",
 "fonte": "Câmara · Dados Abertos (cota parlamentar)",
 "peso": 32.6
 },
@@ -211,6 +211,38 @@
 "peso": 31.3
 },
 {
+"tipo": "falta",
+"titulo": "Luiz Nishimori (PSD-PR) não registrou voto em 2 de 2 votações da semana",
+"texto": "Os dados abertos não dizem o motivo (pode ser licença, missão oficial ou ausência). Vale perguntar ao gabinete antes de publicar.",
+"link": "#/p/c/162332",
+"fonte": "Câmara/Senado · Dados Abertos",
+"peso": 31
+},
+{
+"tipo": "falta",
+"titulo": "Sandro Alex (PSD-PR) não registrou voto em 2 de 2 votações da semana",
+"texto": "Os dados abertos não dizem o motivo (pode ser licença, missão oficial ou ausência). Vale perguntar ao gabinete antes de publicar.",
+"link": "#/p/c/160621",
+"fonte": "Câmara/Senado · Dados Abertos",
+"peso": 31
+},
+{
+"tipo": "falta",
+"titulo": "Sergio Souza (MDB-PR) não registrou voto em 2 de 2 votações da semana",
+"texto": "Os dados abertos não dizem o motivo (pode ser licença, missão oficial ou ausência). Vale perguntar ao gabinete antes de publicar.",
+"link": "#/p/c/178933",
+"fonte": "Câmara/Senado · Dados Abertos",
+"peso": 31
+},
+{
+"tipo": "falta",
+"titulo": "Zeca Dirceu (PT-PR) não registrou voto em 2 de 2 votações da semana",
+"texto": "Os dados abertos não dizem o motivo (pode ser licença, missão oficial ou ausência). Vale perguntar ao gabinete antes de publicar.",
+"link": "#/p/c/160592",
+"fonte": "Câmara/Senado · Dados Abertos",
+"peso": 31
+},
+{
 "tipo": "doador",
 "titulo": "Marcelo Eduardo Martins doou R$ 100.000 para a campanha de Gleisi (PT), deputada federal eleita pelo PR em 2022",
 "texto": "Campanha arrecadou R$ 2,6 milhões no total. Doação de pessoa física é legal até 10% da renda do doador; o dado mostra quem financia, não irregularidade.",
@@ -228,19 +260,35 @@
 },
 {
 "tipo": "cota",
-"titulo": "Beto Preto (PSD-PR) está entre os 10% de deputados que mais gastaram a cota parlamentar: R$ -190.177 desde 2023",
-"texto": "Gasto típico (mediana) na Câmara: R$ -1.208.640.",
+"titulo": "Beto Preto (PSD-PR) está entre os 10% de deputados que mais gastaram a cota parlamentar: R$ -385.518 desde 2023",
+"texto": "Gasto típico (mediana) na Câmara: R$ -1.581.542.",
 "link": "#/p/c/220698",
 "fonte": "Câmara · Dados Abertos (cota parlamentar)",
 "peso": 30.8
 },
 {
 "tipo": "cota",
-"titulo": "Ricardo Barros (PP-PR) está entre os 10% de deputados que mais gastaram a cota parlamentar: R$ -168.996 desde 2023",
-"texto": "Gasto típico (mediana) na Câmara: R$ -1.208.640.",
-"link": "#/p/c/73788",
+"titulo": "Itamar Paim (PL-PR) está entre os 10% de deputados que mais gastaram a cota parlamentar: R$ -381.096 desde 2023",
+"texto": "Gasto típico (mediana) na Câmara: R$ -1.581.542.",
+"link": "#/p/c/225846",
 "fonte": "Câmara · Dados Abertos (cota parlamentar)",
-"peso": 30.2
+"peso": 30.7
+},
+{
+"tipo": "cota",
+"titulo": "Leandre (PSD-PR) está entre os 10% de deputados que mais gastaram a cota parlamentar: R$ -283.168 desde 2023",
+"texto": "Gasto típico (mediana) na Câmara: R$ -1.581.542.",
+"link": "#/p/c/178832",
+"fonte": "Câmara · Dados Abertos (cota parlamentar)",
+"peso": 29.2
+},
+{
+"tipo": "cota",
+"titulo": "Sandro Alex (PSD-PR) está entre os 10% de deputados que mais gastaram a cota parlamentar: R$ -265.994 desde 2023",
+"texto": "Gasto típico (mediana) na Câmara: R$ -1.581.542.",
+"link": "#/p/c/160621",
+"fonte": "Câmara · Dados Abertos (cota parlamentar)",
+"peso": 29.0
 },
 {
 "tipo": "votacao",

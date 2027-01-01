@@ -1,5 +1,5 @@
 {
-"gerado": "2026-12-31",
+"gerado": "2027-01-01",
 "uf": "PR",
 "itens": [
 {
@@ -209,38 +209,6 @@
 "link": "#/p/c/73788",
 "fonte": "TSE · prestação de contas",
 "peso": 31.3
-},
-{
-"tipo": "falta",
-"titulo": "Luiz Nishimori (PSD-PR) não registrou voto em 2 de 2 votações da semana",
-"texto": "Os dados abertos não dizem o motivo (pode ser licença, missão oficial ou ausência). Vale perguntar ao gabinete antes de publicar.",
-"link": "#/p/c/162332",
-"fonte": "Câmara/Senado · Dados Abertos",
-"peso": 31
-},
-{
-"tipo": "falta",
-"titulo": "Sandro Alex (PSD-PR) não registrou voto em 2 de 2 votações da semana",
-"texto": "Os dados abertos não dizem o motivo (pode ser licença, missão oficial ou ausência). Vale perguntar ao gabinete antes de publicar.",
-"link": "#/p/c/160621",
-"fonte": "Câmara/Senado · Dados Abertos",
-"peso": 31
-},
-{
-"tipo": "falta",
-"titulo": "Sergio Souza (MDB-PR) não registrou voto em 2 de 2 votações da semana",
-"texto": "Os dados abertos não dizem o motivo (pode ser licença, missão oficial ou ausência). Vale perguntar ao gabinete antes de publicar.",
-"link": "#/p/c/178933",
-"fonte": "Câmara/Senado · Dados Abertos",
-"peso": 31
-},
-{
-"tipo": "falta",
-"titulo": "Zeca Dirceu (PT-PR) não registrou voto em 2 de 2 votações da semana",
-"texto": "Os dados abertos não dizem o motivo (pode ser licença, missão oficial ou ausência). Vale perguntar ao gabinete antes de publicar.",
-"link": "#/p/c/160592",
-"fonte": "Câmara/Senado · Dados Abertos",
-"peso": 31
 },
 {
 "tipo": "doador",
